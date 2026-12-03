@@ -1,0 +1,8 @@
+﻿node_modules/
+.DS_Store
+Thumbs.db
+*.log
+prototype/uploads/profiles/*
+prototype/uploads/logos/*
+!prototype/uploads/profiles/.gitkeep
+!prototype/uploads/logos/.gitkeep

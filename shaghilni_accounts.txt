@@ -1,0 +1,151 @@
+================================================================================
+                        منصة شغلني — Shaghilni Platform
+                جميع حسابات النظام الرسمية (العمال + المحلات + الإدارة)
+                      Complete System Accounts Credentials
+================================================================================
+
+================================================================================
+1. حسابات الباحثين عن شغل (WORKERS — 6 Accounts)
+================================================================================
+
+[1] زيد المحاسنة (Zaid Al-Mahasneh) — الحساب الرئيسي للعمال
+    Email    : worker@shaghilni.jo
+    Password : WorkerPass2026!
+    Phone    : 0791234567
+    Location : إربد — شارع الجامعة
+
+[2] طارق الشناق (Tareq Al-Shannaq)
+    Email    : tareq@shaghilni.jo
+    Password : TareqPass2026!
+    Phone    : 0792223344
+    Location : إربد — حي الجامعة
+
+[3] سارة النجار (Sara Al-Najjar)
+    Email    : sara@shaghilni.jo
+    Password : SaraPass2026!
+    Phone    : 0783334455
+    Location : إربد — شارع وصفي التل
+
+[4] أحمد الزعبي (Ahmad Al-Zoubi)
+    Email    : ahmad.z@shaghilni.jo
+    Password : AhmadPass2026!
+    Phone    : 0798881122
+    Location : إربد — شارع الجامعة
+
+[5] محمد التميمي (Mohammad Al-Tamimi)
+    Email    : mohammad.t@shaghilni.jo
+    Password : MohPass2026!
+    Phone    : 0774445566
+    Location : إربد — دوار القبة
+
+[6] عمر الخصاونة (Omar Khasawneh)
+    Email    : omar.k@shaghilni.jo
+    Password : OmarPass2026!
+    Phone    : 0785556677
+    Location : إربد — شارع الهاشمي
+
+
+================================================================================
+2. حسابات المحلات والمطاعم الموثّقة (VERIFIED STORES — 9 Accounts)
+================================================================================
+
+[1] مطعم ومقهى القدس (Al-Quds Restaurant & Café) — الحساب الرئيسي للمحلات
+    Email    : store@shaghilni.jo
+    Password : StorePass2026!
+    Owner    : أبو خالد (خالد العمري)
+    Phone    : 0787654321
+    CR No    : CR-9928174-JO
+
+[2] كافيه ديوان الرشيد (Dewan Al-Rasheed Café)
+    Email    : diwan@shaghilni.jo
+    Password : DiwanPass2026!
+    Owner    : رامي الرشيد
+    Phone    : 0796112233
+    CR No    : CR-7712301-JO
+
+[3] مخابز الشرق الآلية الكبرى (Al-Sharq Grand Bakery)
+    Email    : sharq@shaghilni.jo
+    Password : SharqPass2026!
+    Owner    : الحاج محمود الشرقاوي
+    Phone    : 0786223344
+    CR No    : CR-5518290-JO
+
+[4] محطة المناصير للمحروقات (Manaseer Gas Station)
+    Email    : manaseer@shaghilni.jo
+    Password : ManaseerPass2026!
+    Owner    : سامي بني هاني
+    Phone    : 0776334455
+    CR No    : CR-3309412-JO
+
+[5] مركز الأوائل للخدمات الإلكترونية (Al-Awael Digital Center)
+    Email    : awael@shaghilni.jo
+    Password : AwaelPass2026!
+    Owner    : مهند بطاينة
+    Phone    : 0796445566
+    CR No    : CR-6620184-JO
+
+[6] حاضنة شمال الأردن للريادة (North Jordan Tech Incubator)
+    Email    : incubator@shaghilni.jo
+    Password : IncubatorPass2026!
+    Owner    : د. ليث عبيدات
+    Phone    : 0786556677
+    CR No    : CR-8841209-JO
+
+[7] مكتبة ومطبعة اليرموك التخصصية (Yarmouk Specialized Bookstore)
+    Email    : yarmouk@shaghilni.jo
+    Password : YarmoukPass2026!
+    Owner    : أبو عمر (وليد الجراح)
+    Phone    : 0796667788
+    CR No    : CR-2219087-JO
+
+[8] سوبرماركت المدينة سنتر (Madina Center Supermarket)
+    Email    : madina@shaghilni.jo
+    Password : MadinaPass2026!
+    Owner    : فراس الكوفحي
+    Phone    : 0786778899
+    CR No    : CR-4490123-JO
+
+[9] مقهى البركة (Al-Baraka Café)
+    Email    : albaraka@shaghilni.jo
+    Password : BarakaPass2026!
+    Owner    : يزن المومني
+    Phone    : 0796889900
+    CR No    : CR-1189045-JO
+
+
+================================================================================
+3. محلات بطابور توثيق السجل التجاري (PENDING CR VERIFICATION QUEUE — 2 Accounts)
+   * ملاحظة: فوت أول بحساب المشرف واضغط "وافق ووثّق السجل" (Approve CR)،
+     وبعدها بتقدر تفوت بحسابات هاي المحلات بكل راحة!
+================================================================================
+
+[1] مقهى البوابة الذهبية (Golden Gate Cafe)
+    Email    : goldengate@shaghilni.jo
+    Password : GoldenPass2026!
+    Owner    : سعيد النمري
+    Phone    : 0795112200
+    CR No    : CR-9928188-JO
+    Status   : Pending CR Approval (بانتظار موافقة المشرف)
+
+[2] معرض الزهور والهدايا (Flowers & Gifts Showroom)
+    Email    : flowers@shaghilni.jo
+    Password : FlowersPass2026!
+    Owner    : رنا عبيدات
+    Phone    : 0785223300
+    CR No    : CR-4412093-JO
+    Status   : Pending CR Approval (بانتظار موافقة المشرف)
+
+
+================================================================================
+4. حساب مشرف النظام (SYSTEM ADMIN — 1 Account)
+================================================================================
+
+[1] م. زكريا — المشرف العام (Eng. Zakaria — Super Admin)
+    Email    : admin@shaghilni.jo
+    Password : AdminPass2026!
+    Phone    : 0770000001
+    Role     : Super Administrator (توثيق السجلات التجارية، التدقيق القانوني، فض النزاعات)
+
+================================================================================
+URL: http://localhost/shaghelny/frontend/
+================================================================================
