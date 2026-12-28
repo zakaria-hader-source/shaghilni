@@ -1,180 +1,450 @@
+// ============================================================================
+// شغلني (Shaghilni) — Production Data Catalog, Saudi Arabic Translations,
+// Expanded 24 Skills, Irbid Real Workplace Gallery & Contract Template
+// (Zero fake accounts, zero demo jobs, zero demo reports)
+// ============================================================================
+
+export const ADMIN_ACCOUNT = {
+  id: "ADM-01",
+  email: "zakariahader278@gmail.com",
+  password: "Zakariagamer@12",
+  role: "admin",
+  name: { ar: "زكريا حيدر — مدير النظام", en: "Zakaria Hader — System Admin" },
+  roleTitle: { ar: "مدير النظام العام", en: "System Administrator" },
+  phone: "0790000000",
+  city: { ar: "إربد — الأردن", en: "Irbid — Jordan" },
+  avatar: "",
+  verified: true,
+  verificationStatus: "approved",
+  level: "Super Administrator"
+};
+
+// Expanded 24 Real-World Skills used across:
+// (1) Worker Registration, (2) Store Worker Ordering, (3) Profile Settings
+export const SKILLS_CATALOG = [
+  { id: 'waiter', ar: "نادل / سفرجي", en: "Waiter / Server" },
+  { id: 'barista', ar: "باريستا وتحضير قهوة", en: "Barista & Coffee" },
+  { id: 'cashier', ar: "كاشير ونقاط بيع POS", en: "Cashier & POS" },
+  { id: 'baker', ar: "خبّاز ومعجنات", en: "Baker & Pastry" },
+  { id: 'kitchen', ar: "مساعد مطبخ وشيف", en: "Kitchen Helper & Cook" },
+  { id: 'retail', ar: "بائع ومبيعات تجزئة", en: "Retail Sales" },
+  { id: 'computer', ar: "كمبيوتر وإدخال بيانات", en: "Computer & Data Entry" },
+  { id: 'coding', ar: "برمجة وتطوير ويب", en: "Coding & Web Dev" },
+  { id: 'graphic_design', ar: "تصميم جرافيك", en: "Graphic Design" },
+  { id: 'social_media', ar: "سوشيال ميديا وتصوير", en: "Social Media & Photo" },
+  { id: 'delivery', ar: "توصيل طلبات", en: "Delivery Driver" },
+  { id: 'warehouse', ar: "مستودعات وجرد مخزون", en: "Warehouse & Inventory" },
+  { id: 'reception', ar: "استقبال وخدمة عملاء", en: "Reception & Customer Care" },
+  { id: 'accounting', ar: "محاسبة وفواتير", en: "Accounting & Bookkeeping" },
+  { id: 'librarian', ar: "أمين مكتبة وأرشفة", en: "Librarian & Archiving" },
+  { id: 'events', ar: "تنظيم فعاليات ومناسبات", en: "Event Organizing" },
+  { id: 'gas_station', ar: "عامل محطة وقود", en: "Gas Station Attendant" },
+  { id: 'security', ar: "أمن وحراسة", en: "Security Guard" },
+  { id: 'cleaning', ar: "نظافة وتعقيم", en: "Cleaning & Housekeeping" },
+  { id: 'pharmacy_assist', ar: "مساعد صيدلي", en: "Pharmacy Assistant" },
+  { id: 'tutoring', ar: "تدريس خصوصي ومساعدة أكاديمية", en: "Tutoring & Academic Help" },
+  { id: 'tailoring', ar: "خياطة وتفصيل", en: "Tailoring & Alterations" },
+  { id: 'electrician', ar: "صيانة وكهرباء عامة", en: "Maintenance & Electrical" },
+  { id: 'car_wash', ar: "غسيل وتلميع سيارات", en: "Car Wash & Detailing" }
+];
+
+export function getSkillLabel(skillId, lang = 'ar') {
+  const found = SKILLS_CATALOG.find(s => s.id === skillId);
+  if (found) return found[lang] || found.ar;
+  return skillId;
+}
+
+// Real Photographs from Irbid & Jordan Markets / Workplaces (bundled locally in public/images/irbid/)
+export const IRBID_WORK_GALLERY = [
+  {
+    id: "irbid-1",
+    src: "./images/irbid/irbid-clock-square.jpg",
+    title: { ar: "دوار الساعة والمحلات وسط إربد", en: "Clock Square & Local Shops, Downtown Irbid" },
+    caption: { ar: "قلب الحركة التجارية والمخابز والمقاهي في إربد", en: "Heart of downtown Irbid's bakeries, cafés, and local commerce" },
+    tag: { ar: "وسط البلد — إربد", en: "Downtown Irbid" }
+  },
+  {
+    id: "irbid-2",
+    src: "./images/irbid/irbid-old-street.jpg",
+    title: { ar: "شارع البارحة والمحلات التجارية — إربد", en: "Al-Barha Commercial Street, Irbid" },
+    caption: { ar: "محلات تجارية يومية تحتاج موظفين مرنين وقت الذروة", en: "Everyday local businesses relying on flexible shift staff" },
+    tag: { ar: "البارحة — إربد", en: "Al-Barha, Irbid" }
+  },
+  {
+    id: "irbid-3",
+    src: "./images/irbid/jordan-local-market.jpg",
+    title: { ar: "سوق شارع الهاشمي — تجارة ومبيعات", en: "Al-Hashemi Street Market & Retail" },
+    caption: { ar: "شباب وشابات يشتغلون بالمبيعات والأسواق المحلية", en: "Local retail workers serving daily shoppers in Jordan" },
+    tag: { ar: "المبيعات والأسواق", en: "Retail & Markets" }
+  },
+  {
+    id: "irbid-4",
+    src: "./images/irbid/jordan-market-vendors.jpg",
+    title: { ar: "العاملين في الأسواق الشعبية الأردنية", en: "Shopkeepers in Traditional Jordanian Markets" },
+    caption: { ar: "أصحاب المحلات والعاملين يد بيد لخدمة الزباين", en: "Store owners and staff working hand-in-hand" },
+    tag: { ar: "الأسواق المحلية", en: "Local Souq" }
+  },
+  {
+    id: "irbid-5",
+    src: "./images/irbid/jordan-shop-work.jpg",
+    title: { ar: "ورش الصيانة والخدمات الفنية", en: "Technical & Maintenance Workshops" },
+    caption: { ar: "فرص عمل مرنة لأصحاب المهارات الفنية والحرفية", en: "Flexible opportunities for technical and maintenance skills" },
+    tag: { ar: "الصيانة والحرف", en: "Technical Trades" }
+  }
+];
+
+export function buildDefaultContractTemplate({
+  lang = 'ar',
+  storeName = '',
+  crNo = '',
+  workerName = '',
+  jobTitle = '',
+  salary = '',
+  hoursPerWeek = '24',
+  startDate = ''
+}) {
+  if (lang === 'en') {
+    return `PERMANENT EMPLOYMENT CONTRACT — SHAGHILNI PLATFORM
+
+Date: ${new Date().toLocaleDateString()}
+
+1. FIRST PARTY (Employer / Store):
+   Business Name: ${storeName || '[Store Name]'}
+   Commercial Registration (CR No.): ${crNo || '[CR Number]'}
+
+2. SECOND PARTY (Employee):
+   Full Name: ${workerName || '[Employee Name]'}
+
+3. POSITION & SCHEDULE:
+   - Job Title: ${jobTitle || '[Job Title]'}
+   - Agreed Start Date: ${startDate || '[Start Date]'}
+   - Weekly Working Hours: ${hoursPerWeek || '24'} hours/week (schedule mutually agreed)
+
+4. COMPENSATION:
+   - Monthly Salary: ${salary || '[Amount]'} JOD paid at the end of each working month.
+
+5. PROBATION & TERMS:
+   - Probation period of 30 days in accordance with Jordanian Labor Law.
+   - Either party must provide at least 14 days written notice prior to termination.
+   - Both parties commit to mutual respect, punctuality, and workplace safety.
+
+Digital Verification: Issued electronically via Shaghilni Platform.`;
+  }
+
+  return `عقد عمل دائم — منصة شغلني
+
+التاريخ: ${new Date().toLocaleDateString('ar-SA')}
+
+أولاً: الطرف الأول (صاحب العمل / المنشأة):
+- اسم المنشأة: ${storeName || '[اسم المحل]'}
+- رقم السجل التجاري: ${crNo || '[رقم السجل التجاري]'}
+
+ثانياً: الطرف الثاني (الموظف):
+- الاسم الكامل: ${workerName || '[اسم الموظف]'}
+
+ثالثاً: المسمى الوظيفي وساعات الدوام:
+- المسمى الوظيفي: ${jobTitle || '[المسمى الوظيفي]'}
+- تاريخ المباشرة المتفق عليه: ${startDate || '[تاريخ البداية]'}
+- ساعات العمل الأسبوعية: ${hoursPerWeek || '24'} ساعة أسبوعياً حسب جدول الدوام المتفق عليه بين الطرفين.
+
+رابعاً: الراتب والمستحقات:
+- الراتب الشهري المتفق عليه: ${salary || '[المبلغ]'} دينار أردني يُصرف نهاية كل شهر ميلادي.
+
+خامساً: الشروط العامة:
+- فترة تجربة مدتها 30 يوماً وفق أنظمة قانون العمل الأردني.
+- يلتزم الطرفان بالاحترام المتبادل والالتزام بمواعيد الحضور وسلامة بيئة العمل.
+- في حال رغبة أحد الطرفين بإنهاء العقد يلتزم بإشعار الطرف الآخر قبل 14 يوماً على الأقل.
+
+التوثيق الإلكتروني: صادر وموثّق عبر منصة شغلني للتوظيف.`;
+}
+
+// ============================================================================
+// Translations — Authentic Saudi Arabian Arabic (ar) & Clean English (en)
+// ============================================================================
+const skillLabelsAr = Object.fromEntries(SKILLS_CATALOG.map(s => [s.id, s.ar]));
+const skillLabelsEn = Object.fromEntries(SKILLS_CATALOG.map(s => [s.id, s.en]));
+
 export const translations = {
   ar: {
+    ...skillLabelsAr,
     appName: "شغلني",
-    tagline: "منصة الشغل الجزئي عالطلب — إربد وعمّان",
-    roleWorker: "بدور ع شغل",
+    tagline: "منصة الشغل الجزئي والورديات الفورية — إربد، الأردن",
+    roleWorker: "أدور على شغل",
     roleStore: "صاحب محل / مطعم",
-    roleAdmin: "مشرف النظام",
-    demoMode: "وضع العرض السريع",
-    demoActive: "شغّال (1 ثانية = 10 دقايق)",
-    demoNormal: "سرعة عادية",
-    logout: "تسجيل خروج",
+    roleAdmin: "إدارة النظام",
+    logout: "تسجيل الخروج",
+    backToHome: "الصفحة الرئيسية",
+
+    // Cloud Status
+    cloudConnected: "متصل بالسحابة",
+    cloudSyncing: "جاري المزامنة...",
+    cloudOffline: "وضع محلي",
+
+    // Home Page (Broadcom-inspired)
+    homeWelcome: "هلا بك في منصة شغلني",
+    homeSearchPlaceholder: "ابحث عن وردية، مهارة، أو محل في إربد...",
+    homeSearchAll: "كل التخصصات",
+    homeSearchBtn: "بحث",
+    homeHeroSub: "منصة التوظيف الجزئي والورديات حسب الطلب في إربد — قدّم على شغل أو اطلب موظف موثّق بضغطة زر",
+    homeFindSolutions: "اكتشف خدمات شغلني",
+    homeCard1Title: "للباحثين عن عمل",
+    homeCard1Desc: "سجّل حسابك، أضف مهاراتك، قدّم على الورديات القريبة منك في إربد، واستلم حقك كامل بالثانية مع احتساب الوقت الإضافي.",
+    homeCard1Cta: "ابدأ ودوّر على شغل ←",
+    homeCard2Title: "لأصحاب المحلات والمتاجر",
+    homeCard2Desc: "اطلب موظف فوري أو عبر التقويم، اطّلع على مهارات وتقييمات المتقدمين، وولّد كود QR خاص بمحلك لتسجيل الحضور.",
+    homeCard2Cta: "سجّل محلك الحين ←",
+    homeCard3Title: "العقود والتوثيق القانوني",
+    homeCard3Desc: "توثيق كامل للسجلات التجارية، عقود توظيف دائم PDF أو داخل التطبيق، وإيصالات فورية للإنهاء المبكر تحفظ حق الجميع.",
+    homeCard3Cta: "سجّل دخولك ←",
+    homeIrbidGalleryTitle: "من قلب سوق العمل في إربد — الأردن",
+    homeIrbidGallerySub: "صور حقيقية من شوارع وأسواق ومحلات مدينة إربد اللي نخدمها يومياً",
+    homeLiveShiftsTitle: "الورديات المفتوحة الحين في إربد",
+    homeNoLiveShifts: "ما فيه ورديات منشورة الحين — سجّل كصاحب محل وانشر أول وردية!",
+    homeHelpBtn: "هلا! كيف نقدر نساعدك؟",
 
     // Settings Dropdown & Theme
     settings: "الإعدادات",
     changeLanguage: "تغيير اللغة",
-    changeTheme: "الشكل واللون",
+    changeTheme: "المظهر",
     themeLight: "الوضع النهاري ☀️",
     themeDark: "الوضع الليلي 🌙",
-    loggedInAs: "فايت بحساب",
+    loggedInAs: "مسجل دخول بحساب",
+    customizeProfile: "تعديل الملف الشخصي",
+    manageOffersReviews: "إدارة العروض والتقييمات",
 
     // Auth & Registration
     loginTab: "تسجيل الدخول",
-    registerTab: "اعمل حساب جديد",
-    loginTitle: "أهلاً فيك بشغلني",
-    registerTitle: "اعمل حساب باحث عن شغل",
-    loginSubtitle: "اختار نوع حسابك أو فوت بأي إيميل من ملف الحسابات",
-    registerSubtitle: "سجّل بياناتك وبلّش قدّم عالورديات القريبة منك دغري",
-    fullName: "الاسم الكامل (الأول والعيلة)",
-    emailOrPhone: "الإيميل",
-    phoneNumber: "رقم تلفونك (07XXXXXXXX)",
-    cityArea: "المدينة والمنطقة (مثلاً: إربد — شارع الجامعة)",
-    selectSkills: "المهارات اللي بتتقنها (اختار وحدة أو أكثر)",
-    password: "كلمة السر",
-    confirmPassword: "تأكيد كلمة السر",
-    signIn: "فوت ع حسابك",
-    signUpSubmit: "اعمل الحساب وبلّش شغل 🚀",
-    quickDemoLogin: "دخول سريع بالحساب المختار",
+    registerTab: "إنشاء حساب جديد",
+    loginTitle: "هلا بك في شغلني",
+    registerTitle: "أنشئ حسابك الجديد الحين",
+    loginSubtitle: "اختر نوع حسابك وكمّل تسجيل الدخول",
+    registerSubtitle: "سجّل بياناتك الصحيحة عشان تبدأ تستخدم المنصة بشكل فعلي",
+    registerWorkerTab: "حساب باحث عن عمل",
+    registerStoreTab: "حساب محل / متجر",
+    fullName: "الاسم الكامل (الأول والعائلة)",
+    businessNameLabel: "اسم المحل / المنشأة",
+    ownerNameLabel: "اسم صاحب المحل",
+    crNumberLabel: "رقم السجل التجاري (CR No.)",
+    businessTypeLabel: "نوع النشاط (مقهى، مطعم، سوبرماركت...)",
+    emailOrPhone: "البريد الإلكتروني",
+    phoneNumber: "رقم الجوال (07XXXXXXXX)",
+    cityArea: "مكان السكن / المدينة والحي (مثلاً: إربد — شارع الجامعة)",
+    storeAddressLabel: "عنوان المحل بالتفصيل (المدينة والشارع)",
+    selectSkills: "المهارات اللي تجيدها (اختر واحدة أو أكثر)",
+    password: "كلمة المرور",
+    confirmPassword: "تأكيد كلمة المرور",
+    signIn: "تسجيل الدخول",
+    signUpSubmit: "إنشاء حساب باحث عن عمل 🚀",
+    signUpStoreSubmit: "إرسال طلب تسجيل المحل للتوثيق 🏪",
     rememberMe: "تذكّر بياناتي",
-    forgotPassword: "نسيت كلمة السر؟",
+    forgotPassword: "نسيت كلمة المرور؟",
     noAccount: "ما عندك حساب؟",
-    haveAccount: "عندك حساب أصلاً؟",
-    registerNow: "اعمل حساب جديد هسا",
-    signInNow: "فوت من هون",
-    roleWorkerDesc: "لاقي ورديات يومية وساعات مرنة وقبض حقك أول بأول",
-    roleStoreDesc: "اطلب شباب وصبايا ثقة لوقت الضغط بمحلك بكبسة زر",
-    roleAdminDesc: "توثيق السجلات التجارية، متابعة المنصة وحل أي خلاف قانوني",
+    haveAccount: "عندك حساب من قبل؟",
+    registerNow: "أنشئ حساب جديد الحين",
+    signInNow: "سجّل دخولك من هنا",
+    roleWorkerDesc: "دوّر على ورديات يومية وساعات مرنة واستلم أرباحك أول بأول",
+    roleStoreDesc: "اطلب موظفين موثوقين لوقت الضغط في محلك بضغطة زر",
+    storePendingSuccessTitle: "وصلنا طلب تسجيل محلك بنجاح! 🎉",
+    storePendingSuccessDesc: "حساب محلك الحين في قائمة انتظار التوثيق عند إدارة النظام. بمجرد ما يتم قبول السجل التجاري، بتقدر تسجل دخولك مباشرة وتبدأ تطلب موظفين.",
 
     // Worker View
-    availableNow: "جاهز للشغل هسا",
-    busyNow: "مشغول هسا",
-    weeklyEarnings: "أرباحك هاد الأسبوع",
+    availableNow: "جاهز للشغل الحين",
+    busyNow: "مشغول الحين",
+    weeklyEarnings: "أرباحك الإجمالية",
     currency: "د.أ",
     perHour: "د.أ / ساعة",
-    shiftsNearYou: "ورديات قريبة منك",
-    radarSubtitle: "لاقينالك شواغر مناسبة لمهاراتك بإربد",
-    applyNow: "قدّم هسا",
+    shiftsNearYou: "الورديات المتاحة في إربد",
+    radarSubtitle: "ابحث وقدّم على الورديات المناسبة لمهاراتك",
+    applyNow: "قدّم الحين",
     applied: "بانتظار موافقة المحل ⏳",
     applicationPending: "بانتظار موافقة المحل",
-    applicationAccepted: "انقبلت — جاهز للشغل ✓",
+    applicationAccepted: "أبشر، انقبلت — جاهز للشغل ✓",
     applicationDeclined: "المحل اعتذر عن الطلب",
-    applicationCompleted: "خلصت الوردية ✓",
-    pendingRequestSent: "بعثنا طلبك للمحل! استنى موافقة صاحب المحل قبل ما تسجّل حضورك.",
-    pendingRequestsTitle: "طلباتك اللي لسا قيد المراجعة عند المحلات",
-    approvedReadyBadge: "مبروك، المحل وافق عليك — جاهز تسجّل حضورك",
-    awaitingCheckIn: "انقبل — بنستناه يداوم ⏳",
+    applicationCompleted: "مكتملة ✓",
+    applicationTerminated: "إنهاء مبكر",
+    pendingRequestSent: "أرسلنا طلبك للمحل! انتظر موافقة صاحب المحل قبل ما تسجّل حضورك بالكاميرا.",
+    pendingRequestsTitle: "طلباتك اللي قيد المراجعة عند المحلات",
+    approvedReadyBadge: "أبشر، المحل وافق على طلبك — امسح كود QR لبدء الشغل",
+    awaitingCheckIn: "مقبول — بانتظار مسح الكود ⏳",
     appliedForShift: "الوردية المطلوبة",
     newRequest: "طلب جديد",
 
+    // Overtime & Camera QR
+    overtimeBadge: "وقت إضافي (Overtime) 🔥",
+    overtimeNote: "العداد يكمل يحسب تلقائياً لأي وقت إضافي بدون توقف",
+    scheduledDuration: "المدة المتفق عليها",
+    regularPay: "أجر الوقت الأساسي",
+    overtimePay: "أجر الوقت الإضافي",
+    qrScanTitle: "مسح كود QR لتسجيل الحضور",
+    qrScanDesc: "لازم تسمح بفتح الكاميرا وتمسح كود QR المعروض في صفحة المحل عشان يبدأ عداد الشغل.",
+    qrAllowCamera: "السماح بفتح الكاميرا ومسح الكود",
+    qrScanningActive: "الكاميرا شغّالة... وجّهها على كود QR الخاص بالمحل",
+    qrCameraDenied: "تم رفض إذن الكاميرا أو ما فيه كاميرا متوفرة على جهازك. ما تقدر تبدأ الوردية إلا بعد مسح كود QR بالكاميرا.",
+    qrWrongCode: "هذا الكود غلط أو منتهي! تأكد إنك تمسح كود QR الحالي الموجود عند المحل.",
+    qrVerifiedStarting: "تم التحقق من كود المحل بنجاح! جاري تشغيل عداد الوردية...",
+    storeQrTitle: "كود QR العشوائي لتسجيل حضور الموظفين",
+    storeQrDesc: "اعرض هذا الكود للموظف عشان يمسحه بكاميرا جواله ويبدأ الوردية. تقدر تولّد كود عشوائي جديد بأي وقت.",
+    generateNewQr: "توليد كود QR عشوائي جديد",
+    fullscreenQr: "عرض مكبّر للكاشير",
+
     // Ratings, Favorites & Contact Sharing
     rateShiftTitle: "قيّم الوردية والمحل",
-    rateWorkerTitle: "قيّم الموظف بعد ما خلّص ورديته",
-    rateStoreSubtitle: "احكيلنا كيف كانت تجربتك بالشغل بهاد المحل",
-    rateWorkerSubtitle: "الموظف خلّص ورديته! قيّم شغله وحطه بالمفضلة إذا عجبك أداؤه",
+    rateWorkerTitle: "قيّم الموظف بعد انتهاء الوردية",
+    rateStoreSubtitle: "علمنا كيف كانت تجربتك بالشغل في هذا المحل",
+    rateWorkerSubtitle: "الموظف خلّص ورديته! قيّم شغله وضيفه للمفضلة إذا عجبك أداؤه",
     yourRating: "تقييمك (من 5 نجوم)",
-    reviewComment: "ملاحظاتك (اختياري)",
+    reviewComment: "ملاحظات التقييم (اختياري)",
     reviewPlaceholder: "اكتب رأيك بتجربة الشغل والتعامل...",
-    addStoreToFavorites: "حط هاد المحل بالمفضلة ❤️",
-    addWorkerToFavorites: "حط هاد الموظف بالمفضلة ❤️",
-    submitAndReceipt: "احفظ التقييم وفرجيني الفاتورة",
+    addStoreToFavorites: "حط هذا المحل بالمفضلة ❤️",
+    addWorkerToFavorites: "حط هذا الموظف بالمفضلة ❤️",
+    submitAndReceipt: "احفظ التقييم واعرض الإيصال",
     submitRating: "احفظ التقييم",
     skip: "تخطّي",
-    storesFavoritedYou: "المحلات اللي حطتك بالمفضلة",
-    storesFavoritedYouDesc: "إلك الخيار تعطي رقمك (07XXXXXXXX) لأي محل عشان يتواصلوا معك دغري لورديات جاي",
-    shareContact: "شارك رقمك معهم",
-    hideContact: "اخفي الرقم",
-    contactShared: "رقمك ظاهر إلهم",
+    storesFavoritedYou: "المحلات اللي ضافتك للمفضلة",
+    storesFavoritedYouDesc: "تقدر تشارك رقم جوالك المسجّل في حسابك فقط مع أي محل ضافك للمفضلة عشان يتواصلون معك مباشرة",
+    registeredPhoneOnly: "رقمك المسجّل في الحساب",
+    shareContact: "مشاركة رقمي المسجّل",
+    hideContact: "إخفاء الرقم",
+    contactShared: "رقمك ظاهر لهم",
     contactHidden: "الرقم مخفي (خاص)",
-    phonePlaceholder: "07XXXXXXXX",
-    invalidPhone: "دخّل رقم أردني صح ببلّش بـ 07 ومن 10 خانات",
     storeEarlyDismiss: "إنهاء مبكر",
-    storeEarlyDismissTitle: "إنهاء وردية الموظف بكّير (توثيق قانوني)",
-    storeEarlyDismissDesc: "رح ينحسب للموظف بس الوقت اللي اشتغله فعلياً، ويتوثق سبب الإنهاء بالسجل القانوني.",
-    dismissedByStoreNotice: "المحل أنهى ورديتك بكّير وتوثّق حقك بالسجل القانوني.",
+    storeEarlyDismissTitle: "إنهاء وردية الموظف مبكراً (توثيق قانوني)",
+    storeEarlyDismissDesc: "راح ينحسب للموظف الوقت اللي اشتغله فعلياً فقط، ويتوثق سبب الإنهاء في السجل القانوني.",
+    dismissedByStoreNotice: "المحل أنهى ورديتك مبكراً وتوثّق حقك بالسجل القانوني.",
 
-    distanceKm: "كم منك",
+    // Worker Details & Permanent Offers + Contracts
+    viewSkillsAndReviews: "عرض المهارات والتقييمات",
+    workerSkills: "مهارات الموظف",
+    otherStoresReviews: "تقييمات المحلات الأخرى",
+    noReviewsYet: "ما فيه تقييمات مسجّلة للحين",
+    sendOfferModalTitle: "إرسال عرض توظيف دائم وعقد عمل",
+    offerJobTitle: "المسمى الوظيفي",
+    offerSalary: "الراتب الشهري (د.أ)",
+    offerHoursPerWeek: "ساعات العمل بالأسبوع",
+    offerStartDate: "تاريخ بداية العمل",
+    contractMethod: "طريقة إرفاق العقد",
+    contractPdfOption: "رفع ملف عقد PDF",
+    contractTemplateOption: "كتابة العقد داخل التطبيق (نموذج جاهز)",
+    uploadPdfContract: "اختر ملف العقد (PDF)",
+    contractContentLabel: "نص عقد العمل (قابل للتعديل)",
+    sendOfferBtn: "إرسال العرض والعقد الرسمي 💼",
+    offersPresentTab: "الحالية (قيد الانتظار)",
+    offersFutureTab: "المستقبلية (مقبولة)",
+    offersPastTab: "السابقة (منتهية / مرفوضة)",
+    reviewsTabLabel: "تقييمات الموظف",
+    viewContract: "عرض العقد",
+    downloadPdfContract: "تحميل عقد PDF",
+    acceptOffer: "قبول العرض ✓",
+    declineOffer: "رفض العرض",
+    withdrawOffer: "سحب العرض",
+
+    // Profile Settings
+    profileSettingsTitle: "تخصيص وتعديل الملف الشخصي",
+    uploadPhoto: "تغيير الصورة الشخصية",
+    uploadLogo: "تغيير شعار المحل",
+    addCustomSkill: "أضف مهارة إضافية",
+    addSkillBtn: "إضافة",
+    saveChanges: "حفظ التعديلات",
+    newPasswordOptional: "كلمة مرور جديدة (اختياري — اتركه فاضي إذا ما تبي تغيرها)",
+    bioLabel: "نبذة عنك / المسمى",
+
+    distanceKm: "كم",
     walkMin: "دقيقة مشي",
-    slotsLeft: "شواغر ضايلة",
+    slotsLeft: "شواغر متبقية",
     slots: "شواغر",
     allCategories: "الكل",
 
-    // Skills & Categories
-    waiter: "نادل / سفرجي",
-    barista: "باريستا",
-    cashier: "كاشير",
-    baker: "خبّاز ومعجنات",
-    gas_station: "عامل كازية",
-    computer: "كمبيوتر وإدخال بيانات",
-    coding: "برمجة ودعم فني",
-    librarian: "أمين مكتبة وأرشفة",
-    retail: "بيّاع بمحل",
-    events: "تنظيم فعاليات",
-    kitchen: "مساعد مطبخ",
-
     // Active Shift
-    activeShiftTitle: "ورديتك الشغّالة هسا",
+    activeShiftTitle: "ورديتك الشغّالة الحين",
     clockedInAt: "وقت الحضور",
-    elapsedTime: "الوقت اللي اشتغلته",
-    currentEarnings: "المبلغ المستحق لحد هسا",
-    clockIn: "سجّل حضورك (Check-In)",
-    clockOut: "خلّصت الوردية (Check-Out)",
+    elapsedTime: "الوقت المنقضي",
+    currentEarnings: "المبلغ المستحق لحد الحين",
+    clockIn: "تسجيل الحضور بالكاميرا (QR)",
+    clockOut: "إنهاء الوردية (Check-Out)",
     endEarly: "إنهاء مبكر (ظرف طارئ)",
-    endEarlyDesc: "رح نوثّق وقت الطلعة والسبب عشان نحفظ حقك وحق المحل",
-    confirmEndEarly: "أكّد الإنهاء ووثّق السبب",
+    endEarlyDesc: "راح نوثّق وقت الخروج والسبب ونطلع لك إيصال بمستحقاتك عن الوقت اللي اشتغلته",
+    confirmEndEarly: "تأكيد الإنهاء وعرض الإيصال",
     cancel: "إلغاء",
-    reasonRequired: "اختار سبب الإنهاء الإجباري",
+    reasonRequired: "اختر سبب الإنهاء الإجباري",
 
     // Store View
-    orderWizardTitle: "اطلب موظف جزئي بكبسة زر",
-    orderWizardSubtitle: "حدّد المهارة والوقت، والنظام بلاقيلك أقرب شباب وصبايا جاهزين للشغل هسا",
-    instantOrderTab: "فوري (هسا)",
-    calendarOrderTab: "حجز عبر التقويم",
-    pickShiftDate: "اختار يوم الوردية من التقويم",
+    orderWizardTitle: "اطلب موظف جزئي بضغطة زر",
+    orderWizardSubtitle: "حدّد المهارة والوقت، سواء فوري أو بالتقويم، والموظفين في إربد يقدمون عليك مباشرة",
+    instantOrderTab: "فوري (الحين)",
+    calendarOrderTab: "جدولة بالتقويم",
+    pickShiftDate: "اختر يوم الوردية من التقويم",
     pickStartTime: "وقت بداية الوردية",
     scheduledFor: "موعد الوردية المجدول",
-    scheduleOrderBtn: "📅 أكّد الحجز ونزّل الطلب بالتقويم",
+    scheduleOrderBtn: "📅 أكّد الحجز وانشر الطلب بالتقويم",
     scheduledOrdersTitle: "وردياتك المجدولة بالتقويم",
-    noScheduledOrders: "لسا ما جدولت أي وردية على التقويم",
+    noScheduledOrders: "ما فيه ورديات مجدولة بالتقويم للحين",
     quickToday: "اليوم",
     quickTomorrow: "بكرا",
-    quickWeekend: "الويكند",
-    skillNeeded: "المهارة المطلوبة",
-    staffCount: "كم موظف بدك",
+    quickWeekend: "نهاية الأسبوع",
+    skillNeeded: "وش المهارة المطلوبة؟",
+    staffCount: "كم موظف تحتاج؟",
     durationHours: "مدة الوردية (ساعات)",
     hourlyPay: "الأجر بالساعة (د.أ)",
-    estimatedTotal: "التكلفة التقديرية الكاملة",
-    broadcastOrder: "🚀 نزّل الطلب ولاقي موظفين قريبين",
-    orderBroadcasted: "نزل الطلب بنجاح! قاعدين نبعث إشعارات للي قريبين منك...",
-    activeStaffTitle: "الموظفين اللي شغالين عندك هسا",
+    estimatedTotal: "التكلفة التقديرية",
+    broadcastOrder: "🚀 انشر الطلب الحين",
+    orderBroadcasted: "تم نشر الطلب بنجاح وصار ظاهر للباحثين عن عمل!",
+    activeStaffTitle: "الموظفين الشغّالين عندك الحين",
     favoriteWorkers: "الموظفين المفضلين عندك",
     directCall: "دعوة لوردية خاصة",
-    permanentOffer: "عرض شغل دائم 💼",
-    permanentOfferSent: "انبعث عرض الشغل الدائم بنجاح!",
+    permanentOffer: "عرض توظيف دائم 💼",
+    permanentOfferSent: "تم إرسال عرض التوظيف الدائم والعقد بنجاح!",
     applicantsQueue: "طلبات المتقدمين للوردية",
     accept: "قبول",
     decline: "اعتذار",
 
     // Receipt
-    receiptTitle: "فاتورة إنهاء الوردية الرقمية",
-    receiptSubtitle: "جاهزة للمحاسبة الفورية",
+    receiptTitle: "إيصال إتمام الوردية الرقمي",
+    earlyReceiptTitle: "إيصال إنهاء الوردية المبكر",
+    receiptSubtitle: "حساب دقيق للوقت الفعلي اللي اشتغلته",
     storeName: "اسم المحل",
     workerName: "اسم الموظف",
-    hoursWorked: "الوقت الفعلي اللي انشغل",
+    hoursWorked: "الوقت الفعلي المنقضي",
     totalPayDue: "المبلغ المستحق بالضبط",
-    signatureNotice: "هاي الفاتورة موثّقة إلكترونياً ع منصة شغلني",
+    signatureNotice: "هذا الإيصال موثّق إلكترونياً عبر منصة شغلني",
     close: "إغلاق",
-    shareReceipt: "ابعتها ع الواتساب"
+    shareReceipt: "مشاركة عبر واتساب"
   },
   en: {
+    ...skillLabelsEn,
     appName: "Shaghilni",
-    tagline: "On-demand part-time staffing platform — Irbid & Amman",
+    tagline: "On-demand part-time staffing platform — Irbid, Jordan",
     roleWorker: "Looking for Work",
     roleStore: "Shop Owner (Business)",
     roleAdmin: "System Admin",
-    demoMode: "Demo Presentation Mode",
-    demoActive: "Active (1s = 10 mins)",
-    demoNormal: "Normal Speed",
     logout: "Log Out",
+    backToHome: "Home",
+
+    // Cloud Status
+    cloudConnected: "Cloud Synced",
+    cloudSyncing: "Syncing...",
+    cloudOffline: "Local Cache",
+
+    // Home Page
+    homeWelcome: "Welcome to Shaghilni",
+    homeSearchPlaceholder: "Search shifts, skills, or stores in Irbid...",
+    homeSearchAll: "All Categories",
+    homeSearchBtn: "Search",
+    homeHeroSub: "On-demand hourly shifts & part-time staffing in Irbid, Jordan — apply or hire verified staff in one click.",
+    homeFindSolutions: "Find Solutions",
+    homeCard1Title: "For Job Seekers",
+    homeCard1Desc: "Create your profile, add skills, apply for nearby shifts in Irbid, scan store QR codes, and earn exact pay including overtime.",
+    homeCard1Cta: "Find Shifts →",
+    homeCard2Title: "For Shop Owners & Stores",
+    homeCard2Desc: "Order staff instantly or via calendar, review applicant skills & store ratings, and display live QR check-in codes.",
+    homeCard2Cta: "Register Your Store →",
+    homeCard3Title: "Contracts & Legal Audit",
+    homeCard3Desc: "Admin CR verification, permanent employment offers with PDF or in-app contracts, and instant early-dismiss receipts.",
+    homeCard3Cta: "Sign In →",
+    homeIrbidGalleryTitle: "Real Workplaces in Irbid, Jordan",
+    homeIrbidGallerySub: "Authentic scenes from the streets, markets, and local businesses of Irbid",
+    homeLiveShiftsTitle: "Live Open Shifts in Irbid",
+    homeNoLiveShifts: "No live shifts posted yet — register as a store to post the first shift!",
+    homeHelpBtn: "Hi! How may I help you?",
 
     // Settings Dropdown & Theme
     settings: "Settings",
@@ -183,54 +453,83 @@ export const translations = {
     themeLight: "Light Mode ☀️",
     themeDark: "Dark Mode 🌙",
     loggedInAs: "Signed in as",
+    customizeProfile: "Customize Profile",
+    manageOffersReviews: "Offers & Reviews",
 
     // Auth & Registration
     loginTab: "Sign In",
     registerTab: "Create Account",
     loginTitle: "Sign In to Shaghilni",
-    registerTitle: "Register as a Job Seeker",
-    loginSubtitle: "Select a role or sign in with any account from your Desktop file",
-    registerSubtitle: "Fill in your profile details and start applying for nearby hourly shifts immediately",
+    registerTitle: "Create a New Account",
+    loginSubtitle: "Select your portal type to continue",
+    registerSubtitle: "Register your real account details to get started",
+    registerWorkerTab: "Worker Account",
+    registerStoreTab: "Store / Business Account",
     fullName: "Full Name (First & Last)",
+    businessNameLabel: "Business / Store Name",
+    ownerNameLabel: "Owner Full Name",
+    crNumberLabel: "Commercial Registration No. (CR No.)",
+    businessTypeLabel: "Business Type (Café, Restaurant, Retail...)",
     emailOrPhone: "Email Address",
-    phoneNumber: "Active Phone Number (07XXXXXXXX)",
-    cityArea: "City & Neighborhood (e.g., Irbid — University St)",
+    phoneNumber: "Mobile Number (07XXXXXXXX)",
+    cityArea: "Place of Residence / City & Area (e.g., Irbid — University St)",
+    storeAddressLabel: "Store Full Address (City & Street)",
     selectSkills: "Skills You Have (Select one or more)",
     password: "Password",
     confirmPassword: "Confirm Password",
     signIn: "Sign In",
-    signUpSubmit: "Create Account & Start Earning 🚀",
-    quickDemoLogin: "Quick Sign-In with Selected Account",
+    signUpSubmit: "Create Worker Account 🚀",
+    signUpStoreSubmit: "Submit Store Registration for Approval 🏪",
     rememberMe: "Remember me",
     forgotPassword: "Forgot password?",
     noAccount: "Don't have an account?",
     haveAccount: "Already have an account?",
     registerNow: "Create an Account",
     signInNow: "Sign In here",
-    roleWorkerDesc: "Find nearby hourly shifts, flexible work schedules, and get paid daily",
-    roleStoreDesc: "Order verified part-time staff for peak hours with a single click",
-    roleAdminDesc: "Commercial register verification, dispute mediation & legal audit",
+    roleWorkerDesc: "Find nearby hourly shifts, flexible schedules, and exact earnings",
+    roleStoreDesc: "Order verified part-time staff for peak hours or schedule via calendar",
+    storePendingSuccessTitle: "Store Registration Submitted! 🎉",
+    storePendingSuccessDesc: "Your store account is now pending Commercial Registration approval by the System Administrator. Once approved, you can log in immediately.",
 
     // Worker View
     availableNow: "Available for Shifts",
     busyNow: "Busy / Unavailable",
-    weeklyEarnings: "Weekly Accrued Earnings",
+    weeklyEarnings: "Total Accrued Earnings",
     currency: "JOD",
     perHour: "JOD / hr",
-    shiftsNearYou: "Shifts Available Near You",
-    radarSubtitle: "Matching shifts available near you in Irbid",
+    shiftsNearYou: "Open Shifts in Irbid",
+    radarSubtitle: "Browse and apply to real shifts posted by verified stores",
     applyNow: "Quick Apply",
     applied: "Pending Approval ⏳",
     applicationPending: "Pending Store Approval",
     applicationAccepted: "Approved — Ready to Work ✓",
     applicationDeclined: "Request Declined",
     applicationCompleted: "Completed ✓",
-    pendingRequestSent: "Job request sent to the store! Waiting for store approval before you can clock in.",
+    applicationTerminated: "Ended Early",
+    pendingRequestSent: "Job request sent to the store! Wait for approval before scanning the store QR to clock in.",
     pendingRequestsTitle: "Your Pending Job Requests",
-    approvedReadyBadge: "Request Approved — Ready to Clock In",
-    awaitingCheckIn: "Approved — Awaiting Check-In ⏳",
+    approvedReadyBadge: "Request Approved — Scan Store QR to Clock In",
+    awaitingCheckIn: "Approved — Awaiting QR Scan ⏳",
     appliedForShift: "Requested Shift",
     newRequest: "New Request",
+
+    // Overtime & Camera QR
+    overtimeBadge: "Overtime Active 🔥",
+    overtimeNote: "Clock keeps ticking & counting earnings automatically during overtime",
+    scheduledDuration: "Scheduled Duration",
+    regularPay: "Regular Time Pay",
+    overtimePay: "Overtime Pay",
+    qrScanTitle: "Scan Store QR Code to Clock In",
+    qrScanDesc: "Grant camera permission and point your camera at the store's live QR code to verify arrival and start working.",
+    qrAllowCamera: "Allow Camera & Start Scanning",
+    qrScanningActive: "Camera live... point at the store's QR code",
+    qrCameraDenied: "Camera permission was denied or no camera is available. You cannot start the shift until the store's QR code is scanned.",
+    qrWrongCode: "QR code does not match this store's active check-in code. Please scan the store's current QR code.",
+    qrVerifiedStarting: "Store QR verified! Starting your shift clock...",
+    storeQrTitle: "Live Random Check-In QR Code",
+    storeQrDesc: "Display this QR code for accepted workers to scan with their phone camera to start working. Regenerate anytime.",
+    generateNewQr: "Generate Random QR Code",
+    fullscreenQr: "Fullscreen Counter Display",
 
     // Ratings, Favorites & Contact Sharing
     rateShiftTitle: "Rate Shift & Store",
@@ -246,53 +545,75 @@ export const translations = {
     submitRating: "Submit Rating",
     skip: "Skip",
     storesFavoritedYou: "Stores That Favorited You",
-    storesFavoritedYouDesc: "Choose whether to share your contact number (07XXXXXXXX) with each store for direct shift calls",
-    shareContact: "Share Contact Info",
+    storesFavoritedYouDesc: "Share only your registered account phone number with stores that favorited you for direct shift calls",
+    registeredPhoneOnly: "Your Registered Number",
+    shareContact: "Share My Registered Number",
     hideContact: "Hide Number",
     contactShared: "Contact Shared",
     contactHidden: "Contact Hidden (Private)",
-    phonePlaceholder: "07XXXXXXXX",
-    invalidPhone: "Please enter a valid 10-digit Jordanian phone number starting with 07",
     storeEarlyDismiss: "Early Dismiss",
     storeEarlyDismissTitle: "Early Dismiss Worker (Legal Record)",
     storeEarlyDismissDesc: "Only actual time worked will be calculated and the dismissal reason permanently locked in the legal audit log.",
     dismissedByStoreNotice: "Your shift was ended early by the store and your earned pay was logged in the legal record.",
 
-    distanceKm: "km away",
+    // Worker Details & Permanent Offers + Contracts
+    viewSkillsAndReviews: "View Skills & Reviews",
+    workerSkills: "Worker Skills",
+    otherStoresReviews: "Reviews from Other Stores",
+    noReviewsYet: "No reviews recorded yet",
+    sendOfferModalTitle: "Send Permanent Offer & Employment Contract",
+    offerJobTitle: "Job Title",
+    offerSalary: "Monthly Salary (JOD)",
+    offerHoursPerWeek: "Hours / Week",
+    offerStartDate: "Expected Start Date",
+    contractMethod: "Contract Option",
+    contractPdfOption: "Upload PDF Contract",
+    contractTemplateOption: "Write Contract in App (Template)",
+    uploadPdfContract: "Select PDF Contract File",
+    contractContentLabel: "Employment Contract Text (Editable)",
+    sendOfferBtn: "Send Official Offer & Contract 💼",
+    offersPresentTab: "Present (Pending)",
+    offersFutureTab: "Future (Accepted)",
+    offersPastTab: "Past (Declined / Completed)",
+    reviewsTabLabel: "Worker Reviews",
+    viewContract: "View Contract",
+    downloadPdfContract: "Download PDF Contract",
+    acceptOffer: "Accept Offer ✓",
+    declineOffer: "Decline Offer",
+    withdrawOffer: "Withdraw Offer",
+
+    // Profile Settings
+    profileSettingsTitle: "Customize Profile Settings",
+    uploadPhoto: "Change Profile Picture",
+    uploadLogo: "Change Store Logo",
+    addCustomSkill: "Add custom skill",
+    addSkillBtn: "Add",
+    saveChanges: "Save Changes",
+    newPasswordOptional: "New Password (optional — leave blank to keep current)",
+    bioLabel: "Bio / Role Title",
+
+    distanceKm: "km",
     walkMin: "min walk",
     slotsLeft: "slots left",
     slots: "slots",
     allCategories: "All",
-
-    // Skills & Categories
-    waiter: "Waiter",
-    barista: "Barista",
-    cashier: "Cashier",
-    baker: "Baker & Pastry",
-    gas_station: "Gas Station Worker",
-    computer: "Computer & Data Entry",
-    coding: "Coding & Tech Support",
-    librarian: "Librarian & Archiving",
-    retail: "Retail Sales",
-    events: "Event Staff",
-    kitchen: "Kitchen Helper",
 
     // Active Shift
     activeShiftTitle: "Live Active Shift",
     clockedInAt: "Clock-in Time",
     elapsedTime: "Elapsed Time",
     currentEarnings: "Live Earned Pay",
-    clockIn: "Clock In (Check-In)",
+    clockIn: "Scan QR with Camera (Clock In)",
     clockOut: "Clock Out (Complete Shift)",
     endEarly: "End Shift Early",
-    endEarlyDesc: "Departure time and reason will be permanently audited for legal safety",
-    confirmEndEarly: "Confirm & Log Reason",
+    endEarlyDesc: "Departure time and reason will be permanently audited and your exact earnings receipt shown immediately",
+    confirmEndEarly: "Confirm & View Earnings Receipt",
     cancel: "Cancel",
     reasonRequired: "Select mandatory termination reason",
 
     // Store View
-    orderWizardTitle: "1-Click Part-Timer Order",
-    orderWizardSubtitle: "Select needed skill and duration, and the system matches closest available workers instantly",
+    orderWizardTitle: "1-Click & Calendar Part-Timer Order",
+    orderWizardSubtitle: "Pick required skill and schedule instantly or via calendar for workers in Irbid",
     instantOrderTab: "Instant (Now)",
     calendarOrderTab: "Schedule via Calendar",
     pickShiftDate: "Select Shift Date on Calendar",
@@ -309,20 +630,21 @@ export const translations = {
     durationHours: "Shift Duration (Hours)",
     hourlyPay: "Hourly Pay (JOD)",
     estimatedTotal: "Estimated Total Cost",
-    broadcastOrder: "🚀 Broadcast Order to Nearby Workers",
-    orderBroadcasted: "Order broadcasted successfully! Notifying nearby workers...",
+    broadcastOrder: "🚀 Broadcast Order Now",
+    orderBroadcasted: "Order published live for nearby workers!",
     activeStaffTitle: "Staff On-Duty at Your Store",
     favoriteWorkers: "My Favorite Roster",
     directCall: "Direct Shift Invite",
     permanentOffer: "Send Permanent Offer 💼",
-    permanentOfferSent: "Permanent offer sent successfully!",
+    permanentOfferSent: "Permanent offer & contract sent successfully!",
     applicantsQueue: "Incoming Shift Applicants",
     accept: "Accept",
     decline: "Decline",
 
     // Receipt
     receiptTitle: "Digital Shift Completion Receipt",
-    receiptSubtitle: "Exact pro-rated calculation for actual time worked",
+    earlyReceiptTitle: "Early Termination Earnings Receipt",
+    receiptSubtitle: "Exact pro-rated calculation for actual time worked (including overtime)",
     storeName: "Business Name",
     workerName: "Worker Name",
     hoursWorked: "Actual Time Worked",
@@ -333,516 +655,10 @@ export const translations = {
   }
 };
 
-// Complete Real Accounts Registry (All Workers, Verified Stores, Pending CR Queue Stores & Admin)
-export const allAccounts = [
-  // ==================== WORKERS ====================
-  {
-    id: "W-01",
-    email: "worker@shaghilni.jo",
-    password: "WorkerPass2026!",
-    role: "worker",
-    name: { ar: "زيد المحاسنة", en: "Zaid Al-Mahasneh" },
-    roleTitle: { ar: "بدور ع شغل — تقنية وضيافة", en: "Job Seeker — Tech & Hospitality" },
-    city: { ar: "إربد — شارع الجامعة", en: "Irbid — University St" },
-    phone: "0791234567",
-    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
-    rating: 5.0,
-    reviewsCount: 14,
-    completedShifts: 14,
-    weeklyEarned: 52.50,
-    badges: [
-      { title: { ar: "ملتزم عالموعد ⏰", en: "Punctual Pro ⏰" } },
-      { title: { ar: "تقييم 5 نجوم ⭐", en: "5-Star Rating ⭐" } },
-      { title: { ar: "مهارات كمبيوتر 💻", en: "Computer Skills 💻" } }
-    ]
-  },
-  {
-    id: "W-02",
-    email: "tareq@shaghilni.jo",
-    password: "TareqPass2026!",
-    role: "worker",
-    name: { ar: "طارق الشناق", en: "Tareq Al-Shannaq" },
-    roleTitle: { ar: "طالب نظم معلومات — إربد", en: "CIS Student — Irbid" },
-    city: { ar: "إربد — حي الجامعة", en: "Irbid — University District" },
-    phone: "0792223344",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-    rating: 4.8,
-    reviewsCount: 12,
-    completedShifts: 12,
-    weeklyEarned: 38.00,
-    badges: [
-      { title: { ar: "شاطر بالتعامل ⭐", en: "Great Service ⭐" } },
-      { title: { ar: "دعم فني 💻", en: "Tech Support 💻" } }
-    ]
-  },
-  {
-    id: "W-03",
-    email: "sara@shaghilni.jo",
-    password: "SaraPass2026!",
-    role: "worker",
-    name: { ar: "سارة النجار", en: "Sara Al-Najjar" },
-    roleTitle: { ar: "إدارة أعمال وكاشير — إربد", en: "Business Admin & Cashier — Irbid" },
-    city: { ar: "إربد — شارع وصفي التل", en: "Irbid — Wasfi Al-Tal St" },
-    phone: "0783334455",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    rating: 4.9,
-    reviewsCount: 19,
-    completedShifts: 19,
-    weeklyEarned: 61.25,
-    badges: [
-      { title: { ar: "أعلى تقييم ⭐", en: "Top Rated ⭐" } },
-      { title: { ar: "خبرة كاشير POS 💳", en: "POS Cashier Pro 💳" } }
-    ]
-  },
-  {
-    id: "W-04",
-    email: "ahmad.z@shaghilni.jo",
-    password: "AhmadPass2026!",
-    role: "worker",
-    name: { ar: "أحمد الزعبي", en: "Ahmad Al-Zoubi" },
-    roleTitle: { ar: "نادل وباريستا محترف", en: "Expert Waiter & Barista" },
-    city: { ar: "إربد — شارع الجامعة", en: "Irbid — University St" },
-    phone: "0798881122",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    rating: 5.0,
-    reviewsCount: 16,
-    completedShifts: 16,
-    weeklyEarned: 47.00,
-    badges: [
-      { title: { ar: "نادل محترف 🍽️", en: "Pro Waiter 🍽️" } },
-      { title: { ar: "تقييم 5 نجوم ⭐", en: "5-Star Rating ⭐" } }
-    ]
-  },
-  {
-    id: "W-05",
-    email: "mohammad.t@shaghilni.jo",
-    password: "MohPass2026!",
-    role: "worker",
-    name: { ar: "محمد التميمي", en: "Mohammad Al-Tamimi" },
-    roleTitle: { ar: "كاشير ومبيعات تجزئة", en: "Cashier & Retail Staff" },
-    city: { ar: "إربد — دوار القبة", en: "Irbid — Al-Qubba Circle" },
-    phone: "0774445566",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
-    rating: 4.6,
-    reviewsCount: 8,
-    completedShifts: 8,
-    weeklyEarned: 24.50,
-    badges: [
-      { title: { ar: "سريع بالتعلم 🚀", en: "Fast Learner 🚀" } }
-    ]
-  },
-  {
-    id: "W-06",
-    email: "omar.k@shaghilni.jo",
-    password: "OmarPass2026!",
-    role: "worker",
-    name: { ar: "عمر الخصاونة", en: "Omar Khasawneh" },
-    roleTitle: { ar: "باريستا وخبّاز — إربد", en: "Barista & Baker — Irbid" },
-    city: { ar: "إربد — شارع الهاشمي", en: "Irbid — Al-Hashemi St" },
-    phone: "0785556677",
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
-    rating: 4.7,
-    reviewsCount: 10,
-    completedShifts: 10,
-    weeklyEarned: 33.75,
-    badges: [
-      { title: { ar: "باريستا معتمد ☕", en: "Certified Barista ☕" } }
-    ]
-  },
-
-  // ==================== VERIFIED STORES ====================
-  {
-    id: "ST-101",
-    email: "store@shaghilni.jo",
-    password: "StorePass2026!",
-    role: "store",
-    name: { ar: "مطعم ومقهى القدس", en: "Al-Quds Restaurant & Café" },
-    businessName: { ar: "مطعم ومقهى القدس", en: "Al-Quds Restaurant & Café" },
-    ownerName: { ar: "أبو خالد (خالد العمري)", en: "Abu Khaled (Khaled Al-Omari)" },
-    city: "إربد",
-    address: { ar: "شارع الجامعة — جنب البنك العربي، إربد", en: "University St — next to Arab Bank, Irbid" },
-    phone: "0787654321",
-    crNo: "CR-9928174-JO",
-    rating: 4.8,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-102",
-    email: "diwan@shaghilni.jo",
-    password: "DiwanPass2026!",
-    role: "store",
-    name: { ar: "كافيه ديوان الرشيد", en: "Dewan Al-Rasheed Café" },
-    businessName: { ar: "كافيه ديوان الرشيد", en: "Dewan Al-Rasheed Café" },
-    ownerName: { ar: "رامي الرشيد", en: "Rami Al-Rasheed" },
-    city: "إربد",
-    address: { ar: "بوابة الجامعة الشمالية، إربد", en: "North Gate, Irbid" },
-    phone: "0796112233",
-    crNo: "CR-7712301-JO",
-    rating: 4.7,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-103",
-    email: "sharq@shaghilni.jo",
-    password: "SharqPass2026!",
-    role: "store",
-    name: { ar: "مخابز الشرق الآلية الكبرى", en: "Al-Sharq Grand Bakery" },
-    businessName: { ar: "مخابز الشرق الآلية الكبرى", en: "Al-Sharq Grand Bakery" },
-    ownerName: { ar: "الحاج محمود الشرقاوي", en: "Mahmoud Al-Sharqawi" },
-    city: "إربد",
-    address: { ar: "شارع الهاشمي، إربد", en: "Al-Hashemi Street, Irbid" },
-    phone: "0786223344",
-    crNo: "CR-5518290-JO",
-    rating: 4.6,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-104",
-    email: "manaseer@shaghilni.jo",
-    password: "ManaseerPass2026!",
-    role: "store",
-    name: { ar: "محطة المناصير للمحروقات", en: "Manaseer Gas Station" },
-    businessName: { ar: "محطة المناصير للمحروقات", en: "Manaseer Gas Station" },
-    ownerName: { ar: "سامي بني هاني", en: "Sami Bani Hani" },
-    city: "إربد",
-    address: { ar: "طريق بغداد، إربد", en: "Baghdad Road, Irbid" },
-    phone: "0776334455",
-    crNo: "CR-3309412-JO",
-    rating: 4.5,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-105",
-    email: "awael@shaghilni.jo",
-    password: "AwaelPass2026!",
-    role: "store",
-    name: { ar: "مركز الأوائل للخدمات الإلكترونية", en: "Al-Awael Digital Center" },
-    businessName: { ar: "مركز الأوائل للخدمات الإلكترونية", en: "Al-Awael Digital Center" },
-    ownerName: { ar: "مهند بطاينة", en: "Mohannad Bataineh" },
-    city: "إربد",
-    address: { ar: "شارع الجامعة — مقابل البوابة الجنوبية، إربد", en: "University St — Opp. South Gate, Irbid" },
-    phone: "0796445566",
-    crNo: "CR-6620184-JO",
-    rating: 4.9,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-106",
-    email: "incubator@shaghilni.jo",
-    password: "IncubatorPass2026!",
-    role: "store",
-    name: { ar: "حاضنة شمال الأردن للريادة", en: "North Jordan Tech Incubator" },
-    businessName: { ar: "حاضنة شمال الأردن للريادة", en: "North Jordan Tech Incubator" },
-    ownerName: { ar: "د. ليث عبيدات", en: "Dr. Laith Obeidat" },
-    city: "إربد",
-    address: { ar: "شارع الثلاثين، إربد", en: "Al-Thaletheen St, Irbid" },
-    phone: "0786556677",
-    crNo: "CR-8841209-JO",
-    rating: 4.9,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-107",
-    email: "yarmouk@shaghilni.jo",
-    password: "YarmoukPass2026!",
-    role: "store",
-    name: { ar: "مكتبة ومطبعة اليرموك التخصصية", en: "Yarmouk Specialized Bookstore" },
-    businessName: { ar: "مكتبة ومطبعة اليرموك التخصصية", en: "Yarmouk Specialized Bookstore" },
-    ownerName: { ar: "أبو عمر (وليد الجراح)", en: "Abu Omar (Waleed Al-Jarrah)" },
-    city: "إربد",
-    address: { ar: "حي الجامعة، إربد", en: "University District, Irbid" },
-    phone: "0796667788",
-    crNo: "CR-2219087-JO",
-    rating: 4.7,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-108",
-    email: "madina@shaghilni.jo",
-    password: "MadinaPass2026!",
-    role: "store",
-    name: { ar: "سوبرماركت المدينة سنتر", en: "Madina Center Supermarket" },
-    businessName: { ar: "سوبرماركت المدينة سنتر", en: "Madina Center Supermarket" },
-    ownerName: { ar: "فراس الكوفحي", en: "Firas Al-Kofahi" },
-    city: "إربد",
-    address: { ar: "دوار القبة، إربد", en: "Al-Qubba Circle, Irbid" },
-    phone: "0786778899",
-    crNo: "CR-4490123-JO",
-    rating: 4.6,
-    verified: true,
-    verificationStatus: "approved"
-  },
-  {
-    id: "ST-109",
-    email: "albaraka@shaghilni.jo",
-    password: "BarakaPass2026!",
-    role: "store",
-    name: { ar: "مقهى البركة", en: "Al-Baraka Café" },
-    businessName: { ar: "مقهى البركة", en: "Al-Baraka Café" },
-    ownerName: { ar: "يزن المومني", en: "Yazan Al-Momani" },
-    city: "إربد",
-    address: { ar: "شارع الجامعة — مقابل البوابة الرئيسية، إربد", en: "University St — Main Gate, Irbid" },
-    phone: "0796889900",
-    crNo: "CR-1189045-JO",
-    rating: 4.9,
-    verified: true,
-    verificationStatus: "approved"
-  },
-
-  // ==================== PENDING CR VERIFICATION QUEUE STORES ====================
-  {
-    id: "ST-881",
-    email: "goldengate@shaghilni.jo",
-    password: "GoldenPass2026!",
-    role: "store",
-    name: { ar: "مقهى البوابة الذهبية", en: "Golden Gate Cafe" },
-    businessName: { ar: "مقهى البوابة الذهبية", en: "Golden Gate Cafe" },
-    ownerName: { ar: "سعيد النمري", en: "Saeed Al-Nimri" },
-    city: "إربد (دوار الثقافة)",
-    address: { ar: "دوار الثقافة، إربد", en: "Culture Circle, Irbid" },
-    phone: "0795112200",
-    crNo: "CR-9928188-JO",
-    rating: 5.0,
-    verified: false,
-    verificationStatus: "pending",
-    submittedAt: { ar: "قبل ساعتين", en: "2 hours ago" }
-  },
-  {
-    id: "ST-882",
-    email: "flowers@shaghilni.jo",
-    password: "FlowersPass2026!",
-    role: "store",
-    name: { ar: "معرض الزهور والهدايا", en: "Flowers & Gifts Showroom" },
-    businessName: { ar: "معرض الزهور والهدايا", en: "Flowers & Gifts Showroom" },
-    ownerName: { ar: "رنا عبيدات", en: "Rana Obeidat" },
-    city: "إربد (ميدان الملك حسين)",
-    address: { ar: "ميدان الملك حسين، إربد", en: "King Hussein Square, Irbid" },
-    phone: "0785223300",
-    crNo: "CR-4412093-JO",
-    rating: 5.0,
-    verified: false,
-    verificationStatus: "pending",
-    submittedAt: { ar: "قبل يوم", en: "1 day ago" }
-  },
-
-  // ==================== SYSTEM ADMIN ====================
-  {
-    id: "ADM-01",
-    email: "admin@shaghilni.jo",
-    password: "AdminPass2026!",
-    role: "admin",
-    name: { ar: "م. زكريا — المشرف العام", en: "Eng. Zakaria — Super Admin" },
-    roleTitle: { ar: "مشرف النظام الرئيسي", en: "System Super Administrator" },
-    phone: "0770000001",
-    level: "Super Administrator"
-  }
-];
-
-// Default primary accounts per role
-export const officialAccounts = {
-  worker: allAccounts.find(a => a.email === "worker@shaghilni.jo"),
-  store: allAccounts.find(a => a.email === "store@shaghilni.jo"),
-  admin: allAccounts.find(a => a.email === "admin@shaghilni.jo")
-};
-
-export const workerProfile = officialAccounts.worker;
-export const storeProfile = officialAccounts.store;
-
-export const sampleJobs = [
-  {
-    id: 1,
-    storeEmail: "store@shaghilni.jo",
-    title: { ar: "نادل / سفرجي إضافي لوقت الضغط", en: "Rush-Hour Waiter" },
-    businessName: { ar: "مطعم ومقهى القدس", en: "Al-Quds Restaurant & Café" },
-    location: { ar: "شارع الجامعة، إربد", en: "University Street, Irbid" },
-    distanceKm: 0.8,
-    walkTimeMin: 9,
-    hourlyPay: 3.5,
-    durationHours: 4,
-    startTime: "17:00",
-    endTime: "21:00",
-    date: "اليوم",
-    slotsNeeded: 3,
-    slotsFilled: 1,
-    category: "waiter",
-    requirements: { ar: "لبس مرتّب وقميص أسود وتعامل لطيف مع الزباين", en: "Black shirt, customer friendly" },
-    verified: true
-  },
-  {
-    id: 2,
-    storeEmail: "diwan@shaghilni.jo",
-    title: { ar: "مساعد باريستا لفترة المسا", en: "Assistant Evening Barista" },
-    businessName: { ar: "كافيه ديوان الرشيد", en: "Dewan Al-Rasheed Café" },
-    location: { ar: "بوابة الجامعة الشمالية، إربد", en: "North Gate, Irbid" },
-    distanceKm: 1.4,
-    walkTimeMin: 15,
-    hourlyPay: 4.0,
-    durationHours: 5,
-    startTime: "16:00",
-    endTime: "21:00",
-    date: "اليوم",
-    slotsNeeded: 1,
-    slotsFilled: 0,
-    category: "barista",
-    requirements: { ar: "خبرة بتحضير القهوة والإسبريسو السريع", en: "Experience with espresso machines" },
-    verified: true
-  },
-  {
-    id: 3,
-    storeEmail: "sharq@shaghilni.jo",
-    title: { ar: "خبّاز ومعجنات لوردية الصبح بكّير", en: "Early Morning Baker" },
-    businessName: { ar: "مخابز الشرق الآلية الكبرى", en: "Al-Sharq Grand Bakery" },
-    location: { ar: "شارع الهاشمي، إربد", en: "Al-Hashemi Street, Irbid" },
-    distanceKm: 1.8,
-    walkTimeMin: 18,
-    hourlyPay: 4.25,
-    durationHours: 5,
-    startTime: "05:00",
-    endTime: "10:00",
-    date: "بكرا",
-    slotsNeeded: 2,
-    slotsFilled: 0,
-    category: "baker",
-    requirements: { ar: "خبرة بأفران المعجنات والخبز البلدي", en: "Experience with bakery ovens and pastry dough" },
-    verified: true
-  },
-  {
-    id: 4,
-    storeEmail: "manaseer@shaghilni.jo",
-    title: { ar: "عامل كازية وتعبئة بنزين وردية مسائية", en: "Night Gas Station Attendant" },
-    businessName: { ar: "محطة المناصير للمحروقات", en: "Manaseer Gas Station" },
-    location: { ar: "طريق بغداد، إربد", en: "Baghdad Road, Irbid" },
-    distanceKm: 2.3,
-    walkTimeMin: 25,
-    hourlyPay: 3.75,
-    durationHours: 6,
-    startTime: "18:00",
-    endTime: "24:00",
-    date: "اليوم",
-    slotsNeeded: 2,
-    slotsFilled: 1,
-    category: "gas_station",
-    requirements: { ar: "أمانة ودقة بالكاش وتعبئة البنزين", en: "Honesty and cash handling accuracy" },
-    verified: true
-  },
-  {
-    id: 5,
-    storeEmail: "awael@shaghilni.jo",
-    title: { ar: "مدخل بيانات ومساعد كمبيوتر للمعاملات", en: "Computer & Data Entry Assistant" },
-    businessName: { ar: "مركز الأوائل للخدمات الإلكترونية", en: "Al-Awael Digital Center" },
-    location: { ar: "شارع الجامعة — مقابل البوابة الجنوبية", en: "University St — Opp. South Gate" },
-    distanceKm: 0.6,
-    walkTimeMin: 7,
-    hourlyPay: 4.0,
-    durationHours: 4,
-    startTime: "13:00",
-    endTime: "17:00",
-    date: "اليوم",
-    slotsNeeded: 1,
-    slotsFilled: 0,
-    category: "computer",
-    requirements: { ar: "سرعة بالطباعة عربي وإنجليزي وإتقان Excel و Word", en: "Fast typing speed & MS Excel/Word proficiency" },
-    verified: true
-  },
-  {
-    id: 6,
-    storeEmail: "incubator@shaghilni.jo",
-    title: { ar: "مبرمج واجهات لحل مشاكل موقع ويب", en: "Frontend Developer / Coding Bugfix" },
-    businessName: { ar: "حاضنة شمال الأردن للريادة", en: "North Jordan Tech Incubator" },
-    location: { ar: "شارع الثلاثين، إربد", en: "Al-Thaletheen St, Irbid" },
-    distanceKm: 1.2,
-    walkTimeMin: 12,
-    hourlyPay: 6.5,
-    durationHours: 3,
-    startTime: "15:00",
-    endTime: "18:00",
-    date: "اليوم",
-    slotsNeeded: 1,
-    slotsFilled: 0,
-    category: "coding",
-    requirements: { ar: "خبرة منيحة بـ JavaScript و React و CSS لتعديل واجهات", en: "Proficiency in JavaScript, React & responsive CSS" },
-    verified: true
-  },
-  {
-    id: 7,
-    storeEmail: "yarmouk@shaghilni.jo",
-    title: { ar: "أمين مكتبة وترتيب كتب ومراجع", en: "Library Catalog & Archive Assistant" },
-    businessName: { ar: "مكتبة ومطبعة اليرموك التخصصية", en: "Yarmouk Specialized Bookstore" },
-    location: { ar: "حي الجامعة، إربد", en: "University District, Irbid" },
-    distanceKm: 0.9,
-    walkTimeMin: 10,
-    hourlyPay: 3.5,
-    durationHours: 4,
-    startTime: "10:00",
-    endTime: "14:00",
-    date: "بكرا",
-    slotsNeeded: 2,
-    slotsFilled: 1,
-    category: "librarian",
-    requirements: { ar: "ترتيب وفهرسة الكتب والمراجع الجامعية", en: "Organizing and archiving scientific journals & books" },
-    verified: true
-  },
-  {
-    id: 8,
-    storeEmail: "madina@shaghilni.jo",
-    title: { ar: "كاشير مؤقت — عطلة نهاية الأسبوع", en: "Weekend Cashier" },
-    businessName: { ar: "سوبرماركت المدينة سنتر", en: "Madina Center Supermarket" },
-    location: { ar: "دوار القبة، إربد", en: "Al-Qubba Circle, Irbid" },
-    distanceKm: 2.1,
-    walkTimeMin: 22,
-    hourlyPay: 3.25,
-    durationHours: 6,
-    startTime: "14:00",
-    endTime: "20:00",
-    date: "اليوم",
-    slotsNeeded: 2,
-    slotsFilled: 1,
-    category: "cashier",
-    requirements: { ar: "دقة بالحسابات واستخدام ماكينة الكاشير POS", en: "Familiarity with POS systems" },
-    verified: true
-  }
-];
-
-export const favoriteWorkersList = [
-  {
-    id: 101,
-    storeEmail: "store@shaghilni.jo",
-    workerEmail: "ahmad.z@shaghilni.jo",
-    name: { ar: "أحمد الزعبي", en: "Ahmad Al-Zoubi" },
-    role: { ar: "نادل محترف", en: "Expert Waiter" },
-    shiftsWithStore: 6,
-    rating: 5.0,
-    status: "available",
-    allowDirectCall: true,
-    sharedPhone: "0798881122",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
-  },
-  {
-    id: 102,
-    storeEmail: "store@shaghilni.jo",
-    workerEmail: "worker@shaghilni.jo",
-    name: { ar: "زيد المحاسنة", en: "Zaid Al-Mahasneh" },
-    role: { ar: "مدخل بيانات وباريستا", en: "Data Entry & Barista" },
-    shiftsWithStore: 4,
-    rating: 5.0,
-    status: "available",
-    allowDirectCall: false,
-    sharedPhone: "",
-    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80"
-  }
-];
-
 export const earlyTerminationReasons = [
   { id: "emergency", label: { ar: "ظرف طارئ شخصي أو عائلي", en: "Personal or family emergency" } },
-  { id: "illness", label: { ar: "تعب أو مرض مفاجئ", en: "Sudden illness or fatigue" } },
-  { id: "discrepancy", label: { ar: "الشغل طلع مختلف عن اللي كان بالطلب", en: "Assigned tasks differ from order" } },
-  { id: "safety", label: { ar: "ظروف الشغل مش آمنة أو مش مريحة", en: "Unsafe working conditions" } },
-  { id: "no_work", label: { ar: "خلص الشغل بالمحل بكّير (من طرف المحل)", en: "No more work needed (by store)" } }
+  { id: "illness", label: { ar: "تعب أو وعكة صحية مفاجئة", en: "Sudden illness or fatigue" } },
+  { id: "discrepancy", label: { ar: "المهام اختلفت عن المتفق عليه في الطلب", en: "Assigned tasks differ from order" } },
+  { id: "safety", label: { ar: "بيئة العمل غير آمنة أو غير مناسبة", en: "Unsafe working conditions" } },
+  { id: "no_work", label: { ar: "انتهى الشغل في المحل مبكراً (من طرف المحل)", en: "No more work needed (by store)" } }
 ];
