@@ -223,7 +223,7 @@ export default function App() {
         skills: workerInfo.skills || [],
         rating: workerInfo.rating ?? 0,
         shifts: workerInfo.completedShifts ?? 0,
-        appliedTime: { ar: 'الحين', en: 'Just now' },
+        appliedTime: { ar: 'الآن', en: 'Just now' },
         avatar: workerInfo.avatar || '',
         status: 'pending',
         clockInTime: null,

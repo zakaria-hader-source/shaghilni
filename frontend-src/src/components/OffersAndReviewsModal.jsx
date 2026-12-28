@@ -82,7 +82,7 @@ export default function OffersAndReviewsModal({
           <div className="space-y-3">
             {visibleOffers.length === 0 ? (
               <p className="text-xs text-slate-400 text-center py-8">
-                {lang === 'ar' ? 'ما فيه عروض في هذا القسم حالياً.' : 'No offers in this section yet.'}
+                {lang === 'ar' ? 'لا توجد عروض في هذا القسم حالياً.' : 'No offers in this section yet.'}
               </p>
             ) : (
               visibleOffers.map(offer => (

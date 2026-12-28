@@ -655,7 +655,7 @@ export default function WorkerView({
 
         {storesFavoritingWorker.length === 0 ? (
           <p className="text-xs text-slate-400 text-center py-4">
-            {lang === 'ar' ? 'ما فيه محلات ضافتك للمفضلة للحين — خلّص أول وردية عشان تضيفك المحلات!' : 'No stores have favorited you yet — complete shifts to appear here!'}
+            {lang === 'ar' ? 'لم يقم أي متجر بإضافتك إلى المفضلة بعد — أكمل أول وردية لتظهر هنا!' : 'No stores have favorited you yet — complete shifts to appear here!'}
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -767,10 +767,10 @@ export default function WorkerView({
         {filteredJobs.length === 0 ? (
           <div className="bg-white border border-dashed border-slate-300 rounded-3xl p-10 text-center space-y-2">
             <p className="text-sm font-bold text-slate-700">
-              {lang === 'ar' ? 'ما فيه ورديات منشورة في هذا التخصص الحين' : 'No open shifts posted in this category right now'}
+              {lang === 'ar' ? 'لا توجد ورديات منشورة في هذا التخصص حالياً' : 'No open shifts posted in this category right now'}
             </p>
             <p className="text-xs text-slate-500">
-              {lang === 'ar' ? 'أول ما ينشر أي محل موثّق وردية جديدة بتظهر لك هنا تلقائياً!' : 'As soon as a verified store posts a shift, it appears here live!'}
+              {lang === 'ar' ? 'فور قيام أي متجر موثّق بنشر وردية جديدة ستظهر لك هنا تلقائياً!' : 'As soon as a verified store posts a shift, it appears here live!'}
             </p>
           </div>
         ) : (

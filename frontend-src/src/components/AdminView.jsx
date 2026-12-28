@@ -31,7 +31,7 @@ export default function AdminView({
     if (onApproveStoreCR) onApproveStoreCR(store.id);
     setAdminToast(
       lang === 'ar'
-        ? `تم توثيق السجل التجاري لـ "${getText(store.name)}" بنجاح! يقدر الحين يسجل دخول بحسابه (${store.email}).`
+        ? `تم توثيق السجل التجاري لـ "${getText(store.name)}" بنجاح! يمكنه الآن تسجيل الدخول بحسابه (${store.email}).`
         : `Approved CR for "${getText(store.name)}"! They can now sign in with ${store.email}.`
     );
     setTimeout(() => setAdminToast(null), 6000);
@@ -152,7 +152,7 @@ export default function AdminView({
         <form onSubmit={handleSaveFirebase} className="bg-white border border-slate-200 rounded-3xl p-5 space-y-3 text-xs">
           <p className="font-bold text-slate-800">
             {lang === 'ar'
-              ? 'السيرفر السحابي المجاني شغّال تلقائياً. إذا تبي تربطه بمشروع Firebase خاص فيك، الصق إعدادات firebaseConfig بصيغة JSON هنا:'
+              ? 'يعمل الخادم السحابي المجاني تلقائياً. إذا أردت ربطه بمشروع Firebase خاص بك، الصق إعدادات firebaseConfig بصيغة JSON هنا:'
               : 'Free global cloud sync is active by default. Paste your own Firebase web config JSON here if you want to switch to Firestore:'}
           </p>
           <textarea
@@ -189,7 +189,7 @@ export default function AdminView({
 
           {pendingStores.length === 0 ? (
             <p className="text-xs text-slate-400 text-center py-8">
-              {lang === 'ar' ? 'ما فيه طلبات محلات بانتظار التوثيق الحين ✓' : 'No pending store registration requests right now ✓'}
+              {lang === 'ar' ? 'لا توجد طلبات متاجر بانتظار التوثيق حالياً ✓' : 'No pending store registration requests right now ✓'}
             </p>
           ) : (
             <div className="space-y-3">
@@ -250,7 +250,7 @@ export default function AdminView({
             <div className="text-center py-10 bg-slate-50 border border-dashed border-slate-200 rounded-2xl">
               <Users className="w-7 h-7 text-slate-300 mx-auto mb-2" />
               <p className="text-xs font-bold text-slate-500">
-                {lang === 'ar' ? 'ما فيه أي تقارير إنهاء مبكر مسجّلة حتى الآن — سجل نظيف!' : 'No early termination reports logged yet — clean audit trail!'}
+                {lang === 'ar' ? 'لا توجد أي تقارير إنهاء مبكر مسجّلة حتى الآن — السجل نظيف!' : 'No early termination reports logged yet — clean audit trail!'}
               </p>
             </div>
           ) : (

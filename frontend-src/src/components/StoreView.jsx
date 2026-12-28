@@ -216,11 +216,11 @@ export default function StoreView({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.type !== 'application/pdf') {
-      setOfferError(lang === 'ar' ? 'فضلاً ارفع ملف بصيغة PDF فقط.' : 'Please upload a PDF file only.');
+      setOfferError(lang === 'ar' ? 'يرجى رفع ملف بصيغة PDF فقط.' : 'Please upload a PDF file only.');
       return;
     }
     if (file.size > 400 * 1024) {
-      setOfferError(lang === 'ar' ? 'حجم ملف PDF لازم يكون أقل من 400 كيلوبايت عشان يتزامن بالسحابة.' : 'PDF must be under 400 KB for cloud sync.');
+      setOfferError(lang === 'ar' ? 'يجب أن يكون حجم ملف PDF أقل من 400 كيلوبايت للمزامنة السحابية.' : 'PDF must be under 400 KB for cloud sync.');
       return;
     }
     setOfferError('');
@@ -238,11 +238,11 @@ export default function StoreView({
     setOfferError('');
 
     if (contractMethod === 'pdf' && !contractPdfData) {
-      setOfferError(lang === 'ar' ? 'فضلاً اختر ملف العقد PDF أول.' : 'Please select a PDF contract file first.');
+      setOfferError(lang === 'ar' ? 'يرجى اختيار ملف العقد PDF أولاً.' : 'Please select a PDF contract file first.');
       return;
     }
     if (contractMethod === 'template' && !contractText.trim()) {
-      setOfferError(lang === 'ar' ? 'فضلاً اكتب نص العقد قبل الإرسال.' : 'Please write the contract text before sending.');
+      setOfferError(lang === 'ar' ? 'يرجى كتابة نص العقد قبل الإرسال.' : 'Please write the contract text before sending.');
       return;
     }
 
@@ -366,7 +366,7 @@ export default function StoreView({
     const isTomorrow = selectedDate === toISODate(defaultTomorrow);
     const displayDate = useCalendar
       ? (isToday ? (lang === 'ar' ? `اليوم (${selectedDate})` : `Today (${selectedDate})`)
-          : isTomorrow ? (lang === 'ar' ? `بكرا (${selectedDate})` : `Tomorrow (${selectedDate})`)
+          : isTomorrow ? (lang === 'ar' ? `غداً (${selectedDate})` : `Tomorrow (${selectedDate})`)
           : selectedDate)
       : (lang === 'ar' ? 'اليوم' : 'Today');
 
@@ -385,7 +385,7 @@ export default function StoreView({
         location: activeStore.address,
         hourlyPay: Number(hourlyPay),
         durationHours: Number(duration),
-        startTime: useCalendar ? startTime : (lang === 'ar' ? 'الحين' : 'Now'),
+        startTime: useCalendar ? startTime : (lang === 'ar' ? 'الآن' : 'Now'),
         endTime: useCalendar ? computedEnd : `+${duration}h`,
         date: displayDate,
         scheduledDate: useCalendar ? selectedDate : toISODate(todayMidnight),
@@ -482,7 +482,7 @@ export default function StoreView({
             className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-4 py-2.5 rounded-2xl shadow-md text-xs transition"
           >
             <Zap className="w-4 h-4 fill-white animate-bounce" />
-            <span>{lang === 'ar' ? '⚡ فزعة سريعة: نحتاج موظفين الحين!' : '⚡ SOS: Need Help Now!'}</span>
+            <span>{lang === 'ar' ? '⚡ طلب طارئ: نحتاج موظفين الآن!' : '⚡ SOS: Need Help Now!'}</span>
           </button>
         </div>
       </div>
@@ -825,7 +825,7 @@ export default function StoreView({
 
             {applicants.length === 0 ? (
               <p className="text-xs text-slate-400 text-center py-6">
-                {lang === 'ar' ? 'ما فيه طلبات جديدة الحين' : 'No new applicants right now'}
+                {lang === 'ar' ? 'لا توجد طلبات جديدة حالياً' : 'No new applicants right now'}
               </p>
             ) : (
               <div className="space-y-3">
@@ -911,7 +911,7 @@ export default function StoreView({
 
             {activeStaff.length === 0 ? (
               <p className="text-xs text-slate-400 text-center py-4">
-                {lang === 'ar' ? 'ما فيه موظفين شغّالين بالمحل الحين' : 'No active staff on duty right now'}
+                {lang === 'ar' ? 'لا يوجد موظفون عاملون في المتجر حالياً' : 'No active staff on duty right now'}
               </p>
             ) : (
               activeStaff.map(staff => (
@@ -940,7 +940,7 @@ export default function StoreView({
                       </span>
                     ) : (
                       <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-full shrink-0">
-                        {lang === 'ar' ? 'شغّال الحين 🟢' : 'On Duty 🟢'}
+                        {lang === 'ar' ? 'يعمل الآن 🟢' : 'On Duty 🟢'}
                       </span>
                     )}
                   </div>
@@ -978,7 +978,7 @@ export default function StoreView({
 
             {favoriteWorkers.length === 0 ? (
               <p className="text-xs text-slate-400 text-center py-4">
-                {lang === 'ar' ? 'ما فيه موظفين بالمفضلة للحين — بعد ما يخلص الموظف ورديته تقدر تضيفه!' : 'No favorite workers yet — add top workers after their shift!'}
+                {lang === 'ar' ? 'لا يوجد موظفون في المفضلة بعد — يمكنك إضافة الموظف بعد انتهاء ورديته!' : 'No favorite workers yet — add top workers after their shift!'}
               </p>
             ) : (
               <div className="space-y-2.5">

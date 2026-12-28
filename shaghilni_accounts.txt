@@ -8,11 +8,11 @@ The platform is now connected to the global free cloud server so real workers
 and stores can register and use the app from any device worldwide.
 
 ================================================================================
-SYSTEM ADMINISTRATOR ACCOUNT (Masked inside "Looking for Work" / "أدور على شغل")
+SYSTEM ADMINISTRATOR ACCOUNT (Masked inside "Looking for Work" / "باحث عن عمل")
 ================================================================================
 Email    : zakariahader278@gmail.com
 Password : Zakariagamer@12
-How to   : Open Login -> keep the "أدور على شغل" (Looking for Work) tab selected
+How to   : Open Login -> keep the "باحث عن عمل" (Looking for Work) tab selected
            -> enter the admin email & password -> opens Admin Dashboard!
 
 ================================================================================

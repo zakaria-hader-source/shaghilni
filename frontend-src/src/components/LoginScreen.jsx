@@ -93,7 +93,7 @@ export default function LoginScreen({
       const dataUrl = await compressImageFile(file);
       setter(dataUrl);
     } catch {
-      setRegError(lang === 'ar' ? 'تعذّر قراءة الصورة، جرّب صورة ثانية' : 'Could not read image file');
+      setRegError(lang === 'ar' ? 'تعذّرت قراءة الصورة، يرجى تجربة صورة أخرى.' : 'Could not read image file');
     }
   };
 
@@ -134,7 +134,7 @@ export default function LoginScreen({
     if (selectedRole === 'worker' && matched.role !== 'worker') {
       setLoginError(
         lang === 'ar'
-          ? 'هذا الحساب مسجّل كصاحب محل — اختر تبويب "صاحب محل / مطعم" للدخول.'
+          ? 'هذا الحساب مسجّل كصاحب متجر — اختر تبويب "صاحب متجر / مطعم" للدخول.'
           : 'This account is registered as a Store. Switch to the Shop Owner tab.'
       );
       return;
@@ -143,7 +143,7 @@ export default function LoginScreen({
     if (selectedRole === 'store' && matched.role !== 'store') {
       setLoginError(
         lang === 'ar'
-          ? 'هذا الحساب مسجّل كباحث عن عمل — اختر تبويب "أدور على شغل" للدخول.'
+          ? 'هذا الحساب مسجّل كباحث عن عمل — اختر تبويب "باحث عن عمل" للدخول.'
           : 'This account is registered as a Worker. Switch to the Looking for Work tab.'
       );
       return;
@@ -153,7 +153,7 @@ export default function LoginScreen({
     if (matched.role === 'store' && matched.verificationStatus === 'pending') {
       setLoginError(
         lang === 'ar'
-          ? 'حساب محلك ما زال بانتظار موافقة وتوثيق إدارة النظام على السجل التجاري. ما تقدر تدخل إلا بعد القبول.'
+          ? 'حساب متجرك ما زال بانتظار موافقة وتوثيق إدارة النظام على السجل التجاري. لا يمكنك تسجيل الدخول إلا بعد القبول.'
           : 'Your store account is still pending System Admin CR approval. You cannot log in until approved.'
       );
       return;
@@ -180,7 +180,7 @@ export default function LoginScreen({
     if (!/^07\d{8}$/.test(cleanPhone)) {
       setRegError(
         lang === 'ar'
-          ? 'فضلاً أدخل رقم جوال أردني صحيح يبدأ بـ 07 ويتكون من 10 أرقام.'
+          ? 'يرجى إدخال رقم هاتف أردني صحيح يبدأ بـ 07 ويتكون من 10 أرقام.'
           : 'Please enter a valid 10-digit Jordanian mobile number starting with 07.'
       );
       return;
@@ -190,7 +190,7 @@ export default function LoginScreen({
     if (accounts.some(a => a.email.toLowerCase() === normEmail)) {
       setRegError(
         lang === 'ar'
-          ? 'هذا البريد الإلكتروني مسجّل من قبل! جرّب تسجيل الدخول.'
+          ? 'هذا البريد الإلكتروني مسجّل مسبقاً! يرجى تسجيل الدخول.'
           : 'This email is already registered! Try signing in instead.'
       );
       return;
@@ -199,7 +199,7 @@ export default function LoginScreen({
     if (regSelectedSkills.length === 0) {
       setRegError(
         lang === 'ar'
-          ? 'اختر مهارة واحدة على الأقل عشان تظهر للمحلات.'
+          ? 'يرجى اختيار مهارة واحدة على الأقل لتظهر للمتاجر.'
           : 'Please select at least one skill.'
       );
       return;
@@ -238,7 +238,7 @@ export default function LoginScreen({
     if (!/^07\d{8}$/.test(cleanPhone)) {
       setRegError(
         lang === 'ar'
-          ? 'فضلاً أدخل رقم جوال صحيح للمحل يبدأ بـ 07 ويتكون من 10 أرقام.'
+          ? 'يرجى إدخال رقم هاتف صحيح للمتجر يبدأ بـ 07 ويتكون من 10 أرقام.'
           : 'Please enter a valid 10-digit mobile number starting with 07.'
       );
       return;
@@ -585,7 +585,7 @@ export default function LoginScreen({
                         <input type="file" accept="image/*" onChange={(e) => handlePhotoUpload(e, setRegPhoto)} className="hidden" />
                       </label>
                       <p className="text-[10px] text-slate-400 mt-1">
-                        {lang === 'ar' ? 'اختياري — تقدر تضيفها أو تعدلها لاحقاً' : 'Optional — can be changed anytime in Profile Settings'}
+                        {lang === 'ar' ? 'اختياري — يمكنك إضافتها أو تعديلها لاحقاً' : 'Optional — can be changed anytime in Profile Settings'}
                       </p>
                     </div>
                   </div>
@@ -717,7 +717,7 @@ export default function LoginScreen({
                 <form onSubmit={handleRegisterStoreSubmit} className="space-y-4 bg-amber-50/40 border border-amber-200 rounded-3xl p-6 shadow-sm">
                   <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-[11px] text-amber-900 font-semibold">
                     {lang === 'ar'
-                      ? 'تنبيه مهم: حساب المحل ما ينفتح إلا بعد ما يراجع مدير النظام السجل التجاري ويوافق عليه.'
+                      ? 'ملاحظة مهمة: لا يمكن فتح حساب المتجر إلا بعد مراجعة مدير النظام للسجل التجاري والموافقة عليه.'
                       : 'Important: Store accounts require System Administrator approval of your Commercial Registration before you can sign in.'}
                   </div>
 
@@ -883,7 +883,7 @@ export default function LoginScreen({
       <div className="max-w-4xl w-full mx-auto text-center text-xs text-slate-400 pt-6">
         <p>
           {lang === 'ar'
-            ? 'مشروع تخرج: شغلني — منصة الشغل الجزئي والورديات الفورية (إربد، الأردن)'
+            ? 'مشروع تخرج: شغلني — منصة العمل الجزئي والورديات الفورية (إربد، الأردن)'
             : 'Graduation Project: Shaghilni — On-Demand Shift Work Platform (Irbid, Jordan)'}
         </p>
       </div>

@@ -32,8 +32,8 @@
   - **Workers** register with validated Jordanian mobile (`07XXXXXXXX`), residence, optional compressed profile photo, and selection from **24 skills**.
   - **Stores** register with Business Name, Owner Name, Commercial Registration Number (`CR No.`), Business Type, phone, address, and optional store logo. New stores are created with `verificationStatus: 'pending'` and **cannot sign in** until approved by the System Administrator in the CR Verification Queue.
 
-### 2.3 Language — Saudi Arabian Arabic & English (`src/data/mockData.js`)
-- Full RTL **Saudi Arabian Arabic** dialect across all pages, modals, toasts, and contract templates, with 1-click toggle to English.
+### 2.3 Language — Standard Modern Arabic & English (`src/data/mockData.js`)
+- Clean, natural RTL **Modern Standard Arabic** across all pages, modals, toasts, and contract templates, with 1-click toggle to English.
 
 ### 2.4 Expanded Skills Catalog (24 Skills + Custom Skills)
 - Available consistently in:

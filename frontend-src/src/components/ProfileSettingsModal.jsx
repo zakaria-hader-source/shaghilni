@@ -86,7 +86,7 @@ export default function ProfileSettingsModal({
     if (!/^07\d{8}$/.test(cleanPhone)) {
       setError(
         lang === 'ar'
-          ? 'رقم الجوال لازم يكون رقم أردني صحيح يبدأ بـ 07 ومن 10 أرقام.'
+          ? 'يجب أن يكون رقم الهاتف رقماً أردنياً صحيحاً يبدأ بـ 07 ويتكون من 10 أرقام.'
           : 'Phone number must be a valid 10-digit Jordanian mobile starting with 07.'
       );
       return;
@@ -238,7 +238,7 @@ export default function ProfileSettingsModal({
         <div className="space-y-2">
           <label className="text-xs font-bold text-slate-700 block">
             {isStore
-              ? (lang === 'ar' ? 'المهارات اللي غالباً يحتاجها محلك' : 'Common Skills Your Store Hires')
+              ? (lang === 'ar' ? 'المهارات التي يحتاجها متجرك عادةً' : 'Common Skills Your Store Hires')
               : t.selectSkills}
           </label>
           <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-2xl">

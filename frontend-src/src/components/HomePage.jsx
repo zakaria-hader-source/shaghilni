@@ -119,14 +119,14 @@ export default function HomePage({
                 onClick={() => onGoToLogin('worker')}
                 className="flex items-center gap-1 hover:text-brand-700 shrink-0 transition"
               >
-                <span>{lang === 'ar' ? 'بوابة الباحثين عن شغل' : 'Job Seekers'}</span>
+                <span>{lang === 'ar' ? 'بوابة الباحثين عن عمل' : 'Job Seekers'}</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
               <button
                 onClick={() => onGoToLogin('store')}
                 className="flex items-center gap-1 hover:text-brand-700 shrink-0 transition"
               >
-                <span>{lang === 'ar' ? 'بوابة المحلات والمطاعم' : 'Shop Owners'}</span>
+                <span>{lang === 'ar' ? 'بوابة المتاجر والمطاعم' : 'Shop Owners'}</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
               <a
@@ -405,7 +405,7 @@ export default function HomePage({
             </div>
             <p className="text-slate-600 leading-relaxed">
               {lang === 'ar'
-                ? '• إذا تبحث عن شغل: أنشئ حساب باحث عن عمل واختر مهاراتك وقدّم على الورديات.\n• إذا عندك محل: أنشئ حساب محل وانتظر توثيق السجل التجاري من الإدارة.'
+                ? '• إذا كنت تبحث عن عمل: أنشئ حساب باحث عن عمل واختر مهاراتك وقدّم على الورديات.\n• إذا كنت صاحب متجر: أنشئ حساب متجر وانتظر توثيق السجل التجاري من الإدارة.'
                 : '• Job Seekers: Register a worker account, pick your skills, and apply.\n• Shop Owners: Register your store and wait for Admin CR approval.'}
             </p>
             <div className="flex gap-2 pt-1">
