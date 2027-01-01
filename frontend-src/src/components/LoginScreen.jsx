@@ -72,7 +72,7 @@ export default function LoginScreen({
   // Store Registration form state
   const [storeName, setStoreName] = useState('');
   const [storeOwner, setStoreOwner] = useState('');
-  const [storeCrNo, setStoreCrNo] = useState('');
+  const [storeRegNo, setStoreRegNo] = useState('');
   const [storeType, setStoreType] = useState('');
   const [storePhone, setStorePhone] = useState('');
   const [storeEmail, setStoreEmail] = useState('');
@@ -149,21 +149,23 @@ export default function LoginScreen({
       return;
     }
 
-    // Store accounts CANNOT open until System Admin approves their CR
+    // Store accounts CANNOT open until System Admin approves their Registration No.
     if (matched.role === 'store' && matched.verificationStatus === 'pending') {
       setLoginError(
         lang === 'ar'
-          ? 'حساب متجرك ما زال بانتظار موافقة وتوثيق إدارة النظام على السجل التجاري. لا يمكنك تسجيل الدخول إلا بعد القبول.'
-          : 'Your store account is still pending System Admin CR approval. You cannot log in until approved.'
+          ? 'حساب متجرك ما زال بانتظار موافقة وتوثيق إدارة النظام على رقم التسجيل. لا يمكنك تسجيل الدخول إلا بعد القبول.'
+          : 'Your store account is still pending System Admin Registration No. approval. You cannot log in until approved.'
       );
       return;
     }
 
     if (matched.role === 'store' && matched.verificationStatus === 'rejected') {
       setLoginError(
-        lang === 'ar'
-          ? 'تم رفض طلب توثيق هذا المحل من قبل إدارة النظام.'
-          : 'This store registration was rejected by System Admin.'
+        matched.rejectionReason
+          ? matched.rejectionReason
+          : lang === 'ar'
+            ? 'تم رفض طلب توثيق هذا المحل من قبل إدارة النظام.'
+            : 'This store registration was rejected by System Admin.'
       );
       return;
     }
@@ -261,7 +263,8 @@ export default function LoginScreen({
       businessName: { ar: storeName.trim(), en: storeName.trim() },
       ownerName: { ar: storeOwner.trim(), en: storeOwner.trim() },
       businessType: storeType.trim() || (lang === 'ar' ? 'متجر / نشاط تجاري' : 'Local Business'),
-      crNo: storeCrNo.trim().toUpperCase(),
+      registrationNo: storeRegNo.trim(),
+      crNo: storeRegNo.trim(),
       phone: cleanPhone,
       email: normEmail,
       password: storePassword,
@@ -286,7 +289,7 @@ export default function LoginScreen({
     // Clear store form
     setStoreName('');
     setStoreOwner('');
-    setStoreCrNo('');
+    setStoreRegNo('');
     setStoreType('');
     setStorePhone('');
     setStoreEmail('');
@@ -717,8 +720,8 @@ export default function LoginScreen({
                 <form onSubmit={handleRegisterStoreSubmit} className="space-y-4 bg-amber-50/40 border border-amber-200 rounded-3xl p-6 shadow-sm">
                   <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-[11px] text-amber-900 font-semibold">
                     {lang === 'ar'
-                      ? 'ملاحظة مهمة: لا يمكن فتح حساب المتجر إلا بعد مراجعة مدير النظام للسجل التجاري والموافقة عليه.'
-                      : 'Important: Store accounts require System Administrator approval of your Commercial Registration before you can sign in.'}
+                      ? 'ملاحظة مهمة: لا يمكن فتح حساب المتجر إلا بعد مراجعة مدير النظام لرقم التسجيل والتأكد من أن حالة المصلحة «عامله» في سجل غرفة تجارة إربد.'
+                      : 'Important: Store accounts require System Administrator verification of your Registration No. against the Irbid Chamber of Commerce registry before you can sign in.'}
                   </div>
 
                   {/* Store Logo Upload */}
@@ -779,9 +782,9 @@ export default function LoginScreen({
                           type="text"
                           dir="ltr"
                           required
-                          placeholder="CR-IRB-12345"
-                          value={storeCrNo}
-                          onChange={(e) => setStoreCrNo(e.target.value)}
+                          placeholder={lang === 'ar' ? 'مثلاً: 2712' : 'e.g. 2712'}
+                          value={storeRegNo}
+                          onChange={(e) => setStoreRegNo(e.target.value)}
                           className="w-full text-xs font-mono font-medium pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"
                         />
                       </div>

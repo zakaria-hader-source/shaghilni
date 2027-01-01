@@ -76,7 +76,8 @@ export default function StoreView({
     businessName: currentUser?.businessName || { ar: currentUser?.name || '', en: currentUser?.name || '' },
     ownerName: currentUser?.ownerName || { ar: '', en: '' },
     address: currentUser?.address || { ar: currentUser?.city || '', en: currentUser?.city || '' },
-    crNo: currentUser?.crNo || '',
+    registrationNo: currentUser?.registrationNo || currentUser?.crNo || '',
+    crNo: currentUser?.registrationNo || currentUser?.crNo || '',
     avatar: currentUser?.avatar || '',
     rating: currentUser?.rating ?? 0
   };
@@ -186,7 +187,8 @@ export default function StoreView({
       buildDefaultContractTemplate({
         lang,
         storeName: getText(activeStore.businessName),
-        crNo: activeStore.crNo,
+        registrationNo: activeStore.registrationNo,
+        crNo: activeStore.registrationNo,
         workerName: wName,
         jobTitle: defaultTitle,
         salary: '300',
@@ -202,7 +204,8 @@ export default function StoreView({
       buildDefaultContractTemplate({
         lang,
         storeName: getText(activeStore.businessName),
-        crNo: activeStore.crNo,
+        registrationNo: activeStore.registrationNo,
+        crNo: activeStore.registrationNo,
         workerName: getText(offerTargetWorker.name),
         jobTitle: offerJobTitle,
         salary: offerSalary,
@@ -448,9 +451,9 @@ export default function StoreView({
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {lang === 'ar' ? 'محل موثّق' : 'Verified'}
               </span>
-              {activeStore.crNo && (
+              {activeStore.registrationNo && (
                 <span className="font-mono text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">
-                  {activeStore.crNo}
+                  {lang === 'ar' ? `رقم التسجيل: ${activeStore.registrationNo}` : `Reg. No.: ${activeStore.registrationNo}`}
                 </span>
               )}
             </div>

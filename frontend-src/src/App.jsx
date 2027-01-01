@@ -170,16 +170,18 @@ export default function App() {
     commitState(prev => ({
       ...prev,
       accounts: prev.accounts.map(a =>
-        a.id === storeId ? { ...a, verified: true, verificationStatus: 'approved' } : a
+        a.id === storeId ? { ...a, verified: true, verificationStatus: 'approved', rejectionReason: '' } : a
       )
     }));
   };
 
-  const handleRejectStoreCR = (storeId) => {
+  const handleRejectStoreCR = (storeId, rejectionReason = '') => {
     commitState(prev => ({
       ...prev,
       accounts: prev.accounts.map(a =>
-        a.id === storeId ? { ...a, verified: false, verificationStatus: 'rejected' } : a
+        a.id === storeId
+          ? { ...a, verified: false, verificationStatus: 'rejected', rejectionReason: rejectionReason || '' }
+          : a
       )
     }));
   };

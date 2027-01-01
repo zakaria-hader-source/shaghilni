@@ -405,8 +405,8 @@ export default function HomePage({
             </div>
             <p className="text-slate-600 leading-relaxed">
               {lang === 'ar'
-                ? '• إذا كنت تبحث عن عمل: أنشئ حساب باحث عن عمل واختر مهاراتك وقدّم على الورديات.\n• إذا كنت صاحب متجر: أنشئ حساب متجر وانتظر توثيق السجل التجاري من الإدارة.'
-                : '• Job Seekers: Register a worker account, pick your skills, and apply.\n• Shop Owners: Register your store and wait for Admin CR approval.'}
+                ? '• إذا كنت تبحث عن عمل: أنشئ حساب باحث عن عمل واختر مهاراتك وقدّم على الورديات.\n• إذا كنت صاحب متجر: أنشئ حساب متجر وانتظر توثيق رقم التسجيل من الإدارة.'
+                : '• Job Seekers: Register a worker account, pick your skills, and apply.\n• Shop Owners: Register your store and wait for Admin Registration No. approval.'}
             </p>
             <div className="flex gap-2 pt-1">
               <button onClick={() => onGoToRegister('worker')} className="flex-1 bg-[#0e6692] text-white font-bold py-1.5 rounded-lg">

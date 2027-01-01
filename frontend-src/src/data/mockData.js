@@ -96,6 +96,7 @@ export const IRBID_WORK_GALLERY = [
 export function buildDefaultContractTemplate({
   lang = 'ar',
   storeName = '',
+  registrationNo = '',
   crNo = '',
   workerName = '',
   jobTitle = '',
@@ -103,6 +104,7 @@ export function buildDefaultContractTemplate({
   hoursPerWeek = '24',
   startDate = ''
 }) {
+  const regNo = registrationNo || crNo;
   if (lang === 'en') {
     return `PERMANENT EMPLOYMENT CONTRACT — SHAGHILNI PLATFORM
 
@@ -110,7 +112,7 @@ Date: ${new Date().toLocaleDateString()}
 
 1. FIRST PARTY (Employer / Store):
    Business Name: ${storeName || '[Store Name]'}
-   Commercial Registration (CR No.): ${crNo || '[CR Number]'}
+   Registration No.: ${regNo || '[Registration No.]'}
 
 2. SECOND PARTY (Employee):
    Full Name: ${workerName || '[Employee Name]'}
@@ -137,7 +139,7 @@ Digital Verification: Issued electronically via Shaghilni Platform.`;
 
 أولاً: الطرف الأول (صاحب العمل / المنشأة):
 - اسم المنشأة: ${storeName || '[اسم المحل]'}
-- رقم السجل التجاري: ${crNo || '[رقم السجل التجاري]'}
+- رقم التسجيل: ${regNo || '[رقم التسجيل]'}
 
 ثانياً: الطرف الثاني (الموظف):
 - الاسم الكامل: ${workerName || '[اسم الموظف]'}
@@ -194,7 +196,7 @@ export const translations = {
     homeCard2Desc: "اطلب موظفاً بشكل فوري أو عبر التقويم، اطّلع على مهارات وتقييمات المتقدمين، وولّد رمز QR خاصاً بمتجرك لتسجيل الحضور.",
     homeCard2Cta: "سجّل متجرك الآن ←",
     homeCard3Title: "العقود والتوثيق القانوني",
-    homeCard3Desc: "توثيق كامل للسجلات التجارية، عقود توظيف دائم بصيغة PDF أو داخل التطبيق، وإيصالات فورية للإنهاء المبكر لحفظ حقوق الجميع.",
+    homeCard3Desc: "توثيق كامل لأرقام التسجيل عبر سجل غرفة تجارة إربد، عقود توظيف دائم بصيغة PDF أو داخل التطبيق، وإيصالات فورية للإنهاء المبكر لحفظ حقوق الجميع.",
     homeCard3Cta: "تسجيل الدخول ←",
     homeIrbidGalleryTitle: "من قلب سوق العمل في إربد — الأردن",
     homeIrbidGallerySub: "صور حقيقية من شوارع وأسواق ومتاجر مدينة إربد التي نخدمها يومياً",
@@ -224,7 +226,7 @@ export const translations = {
     fullName: "الاسم الكامل (الأول والعائلة)",
     businessNameLabel: "اسم المتجر / المنشأة",
     ownerNameLabel: "اسم صاحب المتجر",
-    crNumberLabel: "رقم السجل التجاري (CR No.)",
+    crNumberLabel: "رقم التسجيل (رقم تسجيل الوزارة)",
     businessTypeLabel: "نوع النشاط (مقهى، مطعم، سوبرماركت...)",
     emailOrPhone: "البريد الإلكتروني",
     phoneNumber: "رقم الهاتف (07XXXXXXXX)",
@@ -245,7 +247,7 @@ export const translations = {
     roleWorkerDesc: "ابحث عن ورديات يومية وساعات مرنة واستلم أرباحك أولاً بأول",
     roleStoreDesc: "اطلب موظفين موثوقين لساعات الذروة في متجرك بضغطة زر",
     storePendingSuccessTitle: "تم استلام طلب تسجيل متجرك بنجاح! 🎉",
-    storePendingSuccessDesc: "حساب متجرك الآن في قائمة انتظار التوثيق لدى إدارة النظام. فور اعتماد السجل التجاري، يمكنك تسجيل الدخول مباشرة والبدء بطلب الموظفين.",
+    storePendingSuccessDesc: "حساب متجرك الآن في قائمة انتظار التوثيق لدى إدارة النظام. فور التحقق من رقم التسجيل وحالة المصلحة واعتماده، يمكنك تسجيل الدخول مباشرة والبدء بطلب الموظفين.",
 
     // Worker View
     availableNow: "متاح للعمل الآن",
@@ -438,7 +440,7 @@ export const translations = {
     homeCard2Desc: "Order staff instantly or via calendar, review applicant skills & store ratings, and display live QR check-in codes.",
     homeCard2Cta: "Register Your Store →",
     homeCard3Title: "Contracts & Legal Audit",
-    homeCard3Desc: "Admin CR verification, permanent employment offers with PDF or in-app contracts, and instant early-dismiss receipts.",
+    homeCard3Desc: "Irbid Chamber of Commerce registration verification, permanent employment offers with PDF or in-app contracts, and instant early-dismiss receipts.",
     homeCard3Cta: "Sign In →",
     homeIrbidGalleryTitle: "Real Workplaces in Irbid, Jordan",
     homeIrbidGallerySub: "Authentic scenes from the streets, markets, and local businesses of Irbid",
@@ -468,7 +470,7 @@ export const translations = {
     fullName: "Full Name (First & Last)",
     businessNameLabel: "Business / Store Name",
     ownerNameLabel: "Owner Full Name",
-    crNumberLabel: "Commercial Registration No. (CR No.)",
+    crNumberLabel: "Registration No. (Ministry Reg. No.)",
     businessTypeLabel: "Business Type (Café, Restaurant, Retail...)",
     emailOrPhone: "Email Address",
     phoneNumber: "Mobile Number (07XXXXXXXX)",
@@ -489,7 +491,7 @@ export const translations = {
     roleWorkerDesc: "Find nearby hourly shifts, flexible schedules, and exact earnings",
     roleStoreDesc: "Order verified part-time staff for peak hours or schedule via calendar",
     storePendingSuccessTitle: "Store Registration Submitted! 🎉",
-    storePendingSuccessDesc: "Your store account is now pending Commercial Registration approval by the System Administrator. Once approved, you can log in immediately.",
+    storePendingSuccessDesc: "Your store account is now pending Registration Number verification by the System Administrator. Once approved, you can log in immediately.",
 
     // Worker View
     availableNow: "Available for Shifts",
