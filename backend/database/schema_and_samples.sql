@@ -106,14 +106,16 @@ CREATE TABLE businesses (
     latitude DECIMAL(10, 7) NULL,
     longitude DECIMAL(10, 7) NULL,
     description TEXT NULL,
-    commercial_registration_no VARCHAR(50) NULL,
+    commercial_registration_no VARCHAR(50) NULL, -- Ministry Registration No. (رقم التسجيل) verified against 2027 Irbid Chamber registry
     store_logo VARCHAR(500) NULL,
     opening_hours VARCHAR(150) NULL,
     arrival_instructions TEXT NULL,
     default_hourly_pay DECIMAL(6, 2) DEFAULT 3.50,
     default_slots_needed INT DEFAULT 1,
+    qr_token VARCHAR(64) NULL,
     average_rating DECIMAL(2, 1) DEFAULT 0.0,
     is_verified BOOLEAN DEFAULT FALSE,
+    rejection_reason VARCHAR(255) NULL,
     CONSTRAINT fk_business_user FOREIGN KEY (business_id) 
         REFERENCES users(user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -175,6 +177,7 @@ CREATE TABLE job_posts (
     date DATE NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
+    order_mode ENUM('instant', 'calendar') NOT NULL DEFAULT 'instant',
     hourly_pay DECIMAL(6, 2) NOT NULL,
     slots_needed INT NOT NULL DEFAULT 1,
     slots_filled INT NOT NULL DEFAULT 0,
@@ -230,6 +233,7 @@ CREATE TABLE shifts (
     worker_id INT NOT NULL,
     check_in_time DATETIME NULL,
     check_out_time DATETIME NULL,
+    qr_verified BOOLEAN DEFAULT FALSE,
     status ENUM('upcoming', 'in_progress', 'completed', 'no_show', 'cancelled', 'dismissed_early') DEFAULT 'upcoming',
     total_hours DECIMAL(4, 2) NULL,
     total_pay DECIMAL(8, 2) NULL,
@@ -288,6 +292,9 @@ CREATE TABLE permanent_offers (
     job_title VARCHAR(200) NOT NULL,
     description TEXT NULL,
     offered_salary DECIMAL(8, 2) NULL,
+    contract_method ENUM('template', 'pdf') DEFAULT 'template',
+    contract_text LONGTEXT NULL,
+    pdf_data LONGTEXT NULL,
     status ENUM('pending', 'accepted', 'declined', 'withdrawn') DEFAULT 'pending',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     responded_at DATETIME NULL,
